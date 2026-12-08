@@ -3,86 +3,101 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MTSS | Masutha Training & Security Services — Online Store</title>
+    <title>MTSS Services (Pty) Ltd | Training, EMS, Gunshop &amp; Range</title>
+    <link rel="icon" href="data:," />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
     <style>
         :root {
-            --crimson: #C8102E;
-            --crimson-dark: #9E0B23;
-            --black: #111111;
-            --charcoal: #1E242B;
-            --surface: #FFFFFF;
-            --surface-alt: #F4F5F7;
-            --border: #DCE1E7;
-            --text: #14181F;
-            --muted: #5C6672;
+            --font-display: 'Rajdhani', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+
+            /* Master MTSS Palette */
+            --mtss-red: #D91E18;
+            --mtss-red-dark: #A01712;
+            --mtss-black: #111317;
+            --mtss-silver: #CBD2D9;
+            --mtss-white: #FFFFFF;
+            --mtss-surface: #F3F4F6;
+
+            /* Division Accents */
+            --accent-ems: #0284C7;
+            --accent-range: #B45309;
+            --text-muted: #525B68;
+            --border-subtle: #CBD2D9;
             --radius: 6px;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background: var(--surface-alt);
-            color: var(--text);
-            line-height: 1.5;
+            font-family: var(--font-body);
+            color: var(--mtss-black);
+            background: var(--mtss-white);
+            line-height: 1.6;
+            overflow-x: hidden;
         }
 
-        h1, h2, h3, .brand-font {
-            font-family: 'Barlow Condensed', sans-serif;
+        h1, h2, h3, .division-banner, .display-font {
+            font-family: var(--font-display);
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.03em;
+            letter-spacing: 0.04em;
         }
 
         .mono {
-            font-family: 'JetBrains Mono', monospace;
+            font-family: var(--font-mono);
         }
 
-        /* Top Utility Bar */
-        .topbar {
-            background: var(--black);
-            color: #D6DCE2;
-            font-size: 0.8rem;
+        /* Top Emergency & Dispatch Strip */
+        .emergency-strip {
+            background: var(--mtss-red);
+            color: var(--mtss-white);
+            font-size: 0.82rem;
             padding: 8px 20px;
-            border-bottom: 1px solid #262C34;
+            font-weight: 600;
         }
 
-        .topbar-inner {
+        .emergency-inner {
             max-width: 1280px;
             margin: 0 auto;
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
-            gap: 10px;
             align-items: center;
+            gap: 10px;
         }
 
-        .topbar a {
-            color: #FFFFFF;
-            text-decoration: none;
+        .emergency-strip a {
+            color: var(--mtss-white);
+            text-decoration: underline;
+            text-underline-offset: 2px;
         }
 
-        .topbar a:hover {
-            color: #FF6B81;
-        }
-
-        /* Header */
+        /* Sticky Header */
         header {
             position: sticky;
             top: 0;
             z-index: 40;
-            background: var(--charcoal);
-            color: #FFFFFF;
-            border-bottom: 3px solid var(--crimson);
-            box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+            background: var(--mtss-white);
+            border-bottom: 1px solid var(--border-subtle);
+            box-shadow: 0 4px 18px rgba(17, 19, 23, 0.06);
         }
 
         .header-inner {
             max-width: 1280px;
             margin: 0 auto;
-            padding: 12px 20px;
+            padding: 10px 20px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -90,33 +105,11 @@
         }
 
         .logo-lockup {
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 12px;
             text-decoration: none;
-            color: #FFFFFF;
-        }
-
-        .logo-text strong {
-            display: block;
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 1.45rem;
-            line-height: 1;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-        }
-
-        .logo-text span {
-            display: block;
-            font-size: 0.72rem;
-            color: #C5CDD6;
-            letter-spacing: 0.02em;
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 12px;
+            min-width: 150px;
         }
 
         .btn {
@@ -127,95 +120,113 @@
             padding: 10px 18px;
             border-radius: var(--radius);
             border: 1px solid transparent;
-            font-family: 'Barlow Condensed', sans-serif;
+            font-family: var(--font-display);
             font-weight: 700;
             font-size: 1rem;
             letter-spacing: 0.05em;
             text-transform: uppercase;
             text-decoration: none;
             cursor: pointer;
-            transition: 0.15s ease;
+            transition: 0.16s ease;
         }
 
         .btn-primary {
-            background: var(--crimson);
-            color: #FFFFFF;
+            background: var(--mtss-red);
+            color: var(--mtss-white);
         }
 
         .btn-primary:hover {
-            background: var(--crimson-dark);
+            background: var(--mtss-red-dark);
         }
 
-        .btn-outline {
-            background: transparent;
-            color: #FFFFFF;
-            border-color: rgba(255,255,255,0.28);
+        .btn-outline-light {
+            background: rgba(17, 19, 23, 0.55);
+            color: var(--mtss-white);
+            border-color: rgba(203, 210, 217, 0.45);
         }
 
-        .btn-outline:hover {
-            border-color: #FFFFFF;
-            background: rgba(255,255,255,0.08);
+        .btn-outline-light:hover {
+            border-color: var(--mtss-white);
+            background: rgba(255, 255, 255, 0.1);
         }
 
         .btn-dark {
-            background: var(--charcoal);
-            color: #FFFFFF;
+            background: var(--mtss-black);
+            color: var(--mtss-white);
         }
 
         .btn-dark:hover {
-            background: var(--black);
+            background: #232830;
         }
 
         .cart-badge {
-            background: #FFFFFF;
-            color: var(--crimson);
+            background: var(--mtss-white);
+            color: var(--mtss-red);
             padding: 1px 7px;
             border-radius: 4px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.85rem;
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
             font-weight: 700;
         }
 
-        /* Hero */
+        /* Hero with 3D Swarm Canvas */
         .hero {
-            background: linear-gradient(135deg, #111111 0%, #1E242B 60%, #3A0812 100%);
-            color: #FFFFFF;
-            padding: 52px 20px;
-            border-bottom: 1px solid #2D3540;
+            position: relative;
+            background: var(--mtss-black);
+            color: var(--mtss-white);
+            padding: 56px 20px;
+            overflow: hidden;
+            border-bottom: 3px solid var(--mtss-red);
+        }
+
+        #swarm-canvas-wrap {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            opacity: 0.48;
+            pointer-events: auto;
+        }
+
+        #swarm-canvas-wrap canvas {
+            display: block;
+            width: 100% !important;
+            height: 100% !important;
         }
 
         .hero-inner {
+            position: relative;
+            z-index: 1;
             max-width: 1280px;
             margin: 0 auto;
             display: grid;
-            grid-template-columns: 1.4fr 1fr;
-            gap: 32px;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 28px;
             align-items: center;
         }
 
-        .kicker {
+        .hero-kicker {
             display: inline-block;
-            background: rgba(200, 16, 46, 0.2);
-            border: 1px solid rgba(255, 107, 129, 0.4);
-            color: #FF8FA0;
+            background: rgba(217, 30, 24, 0.22);
+            border: 1px solid rgba(217, 30, 24, 0.65);
+            color: #FF8C88;
             padding: 4px 10px;
             border-radius: 4px;
             font-size: 0.78rem;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
         .hero h1 {
-            font-size: clamp(2.3rem, 4.5vw, 3.6rem);
+            font-size: clamp(2.4rem, 4.8vw, 3.8rem);
             line-height: 0.98;
             margin-bottom: 14px;
         }
 
         .hero h1 span {
-            color: #FF3B5C;
+            color: var(--mtss-red);
         }
 
         .hero p {
-            color: #D2D9E0;
+            color: #E2E8F0;
             max-width: 620px;
             margin-bottom: 22px;
             font-size: 1rem;
@@ -225,188 +236,203 @@
             display: flex;
             flex-wrap: wrap;
             gap: 12px;
-            margin-bottom: 24px;
         }
 
-        .accreditations {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .acc-pill {
-            background: rgba(255,255,255,0.07);
-            border: 1px solid rgba(255,255,255,0.16);
-            padding: 6px 12px;
-            border-radius: 4px;
-            font-size: 0.76rem;
-            font-weight: 600;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-        }
-
-        .hq-card {
-            background: rgba(17, 17, 17, 0.85);
-            border: 1px solid #323B46;
-            border-left: 4px solid var(--crimson);
+        .hq-panel {
+            background: rgba(17, 19, 23, 0.86);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(203, 210, 217, 0.28);
+            border-left: 4px solid var(--mtss-red);
             border-radius: var(--radius);
             padding: 22px;
         }
 
-        .hq-card h2 {
+        .hq-panel h2 {
             font-size: 1.45rem;
-            margin-bottom: 10px;
-            color: #FFFFFF;
+            margin-bottom: 12px;
+            color: var(--mtss-white);
         }
 
-        .hq-row {
+        .hq-item {
             margin-bottom: 10px;
             font-size: 0.9rem;
-            color: #D2D9E0;
+            color: var(--mtss-silver);
         }
 
-        .hq-row strong {
+        .hq-item strong {
             display: block;
             font-size: 0.72rem;
-            text-transform: uppercase;
             letter-spacing: 0.06em;
-            color: #9AA6B2;
+            text-transform: uppercase;
+            color: #9AA5B1;
         }
 
-        /* Main Container */
+        /* Division Hub Selector */
+        .division-hub {
+            background: var(--mtss-surface);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 28px 20px;
+        }
+
+        .hub-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .hub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-top: 14px;
+        }
+
+        .div-card {
+            background: var(--mtss-white);
+            border: 1px solid var(--border-subtle);
+            border-top: 4px solid var(--mtss-red);
+            border-radius: var(--radius);
+            padding: 16px;
+            cursor: pointer;
+            text-align: left;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .div-card.ems { border-top-color: var(--accent-ems); }
+        .div-card.range { border-top-color: var(--accent-range); }
+
+        .div-card:hover, .div-card.active {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(17, 19, 23, 0.1);
+        }
+
+        .div-card h3 {
+            font-size: 1.3rem;
+            color: var(--mtss-black);
+        }
+
+        .div-card p {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* Store & Catalog */
         .container {
             max-width: 1280px;
             margin: 0 auto;
-            padding: 32px 20px 64px;
+            padding: 36px 20px 64px;
         }
 
-        /* Filter & Search Bar */
-        .store-controls {
-            background: var(--surface);
-            border: 1px solid var(--border);
+        .store-toolbar {
+            background: var(--mtss-surface);
+            border: 1px solid var(--border-subtle);
             border-radius: var(--radius);
             padding: 16px;
             margin-bottom: 24px;
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 12px;
         }
 
-        .controls-top {
+        .toolbar-row {
             display: flex;
             flex-wrap: wrap;
-            justify-content: space-between;
             gap: 12px;
+            justify-content: space-between;
             align-items: center;
         }
 
-        .search-input {
+        .search-box {
             flex: 1;
             min-width: 240px;
             padding: 10px 14px;
-            border: 1px solid var(--border);
+            border: 1px solid var(--border-subtle);
             border-radius: var(--radius);
-            font-size: 0.95rem;
+            background: var(--mtss-white);
             font-family: inherit;
+            font-size: 0.95rem;
         }
 
-        .search-input:focus {
-            outline: none;
-            border-color: var(--crimson);
-        }
-
-        .tabs {
+        .filter-pills {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
         }
 
-        .tab-btn {
-            padding: 8px 14px;
+        .pill-btn {
+            padding: 7px 13px;
             border-radius: 4px;
-            border: 1px solid var(--border);
-            background: var(--surface-alt);
-            color: var(--text);
-            font-family: 'Barlow Condensed', sans-serif;
+            border: 1px solid var(--border-subtle);
+            background: var(--mtss-white);
+            color: var(--mtss-black);
+            font-family: var(--font-display);
             font-weight: 700;
             font-size: 0.95rem;
             text-transform: uppercase;
-            letter-spacing: 0.04em;
             cursor: pointer;
         }
 
-        .tab-btn.active {
-            background: var(--crimson);
-            color: #FFFFFF;
-            border-color: var(--crimson);
+        .pill-btn.active {
+            background: var(--mtss-red);
+            color: var(--mtss-white);
+            border-color: var(--mtss-red);
         }
 
-        /* Notice Banner */
-        .notice-banner {
-            background: #FFF5F6;
-            border: 1px solid #F5C2C9;
-            border-left: 4px solid var(--crimson);
-            color: #5C0B19;
-            padding: 14px 18px;
+        .compliance-box {
+            display: none;
+            background: #111317;
+            color: var(--mtss-white);
+            border-left: 4px solid var(--mtss-red);
             border-radius: var(--radius);
+            padding: 16px 18px;
             margin-bottom: 24px;
             font-size: 0.9rem;
-            display: none;
         }
 
-        .notice-banner.visible {
+        .compliance-box.show {
             display: block;
         }
 
-        /* Section Headings */
-        .category-block {
+        .category-section {
             margin-bottom: 36px;
         }
 
-        .category-header {
+        .category-title {
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            border-bottom: 2px solid var(--border);
+            border-bottom: 2px solid var(--mtss-surface);
             padding-bottom: 8px;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
 
-        .category-header h2 {
-            font-size: 1.75rem;
-            color: var(--charcoal);
+        .category-title h2 {
+            font-size: 1.7rem;
         }
 
-        .category-header span {
-            font-size: 0.85rem;
-            color: var(--muted);
-        }
-
-        /* Grid & Cards */
-        .grid {
+        .catalog-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 18px;
         }
 
-        .card {
-            background: var(--surface);
-            border: 1px solid var(--border);
+        .product-card {
+            background: var(--mtss-white);
+            border: 1px solid var(--border-subtle);
             border-radius: var(--radius);
             padding: 18px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
 
-        .card:hover {
+        .product-card:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(17, 17, 17, 0.08);
-            border-color: #B9C2CC;
+            box-shadow: 0 8px 22px rgba(17, 19, 23, 0.08);
         }
 
-        .card-meta {
+        .card-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -418,62 +444,47 @@
             font-size: 0.72rem;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.04em;
             padding: 3px 8px;
             border-radius: 4px;
-            background: #ECEFF3;
-            color: var(--charcoal);
+            background: var(--mtss-surface);
+            color: var(--mtss-black);
         }
 
-        .badge-red {
-            background: #FDE8EC;
-            color: var(--crimson);
-        }
+        .badge-ems { background: #E0F2FE; color: var(--accent-ems); }
+        .badge-tactical { background: #FEF3C7; color: var(--accent-range); }
+        .badge-red { background: #FEE2E2; color: var(--mtss-red); }
 
-        .duration {
-            font-size: 0.78rem;
-            color: var(--muted);
-        }
-
-        .card h3 {
+        .product-card h3 {
             font-size: 1.3rem;
             margin-bottom: 6px;
-            color: var(--text);
         }
 
-        .card p {
+        .product-card p {
             font-size: 0.88rem;
-            color: var(--muted);
+            color: var(--text-muted);
             margin-bottom: 16px;
         }
 
-        .card-footer {
+        .card-bottom {
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 10px;
             padding-top: 12px;
-            border-top: 1px solid #EEF1F4;
+            border-top: 1px solid var(--mtss-surface);
         }
 
-        .price {
-            font-size: 1.15rem;
+        .price-val {
+            font-size: 1.12rem;
             font-weight: 700;
-            color: var(--charcoal);
-        }
-
-        .price-note {
-            font-size: 0.75rem;
-            color: var(--muted);
-            display: block;
         }
 
         /* Cart Drawer */
         .drawer-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.55);
-            z-index: 60;
+            background: rgba(17, 19, 23, 0.65);
+            z-index: 70;
             display: none;
             justify-content: flex-end;
         }
@@ -485,26 +496,25 @@
         .drawer {
             width: 100%;
             max-width: 440px;
-            background: var(--surface);
+            background: var(--mtss-white);
             height: 100%;
             display: flex;
             flex-direction: column;
-            box-shadow: -8px 0 28px rgba(0,0,0,0.25);
         }
 
-        .drawer-header {
-            background: var(--charcoal);
-            color: #FFFFFF;
+        .drawer-head {
+            background: var(--mtss-black);
+            color: var(--mtss-white);
             padding: 16px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
-        .close-btn {
+        .close-x {
             background: none;
             border: none;
-            color: #FFFFFF;
+            color: inherit;
             font-size: 1.5rem;
             cursor: pointer;
             line-height: 1;
@@ -516,8 +526,8 @@
             padding: 18px 20px;
         }
 
-        .cart-item {
-            border: 1px solid var(--border);
+        .cart-row {
+            border: 1px solid var(--border-subtle);
             border-radius: var(--radius);
             padding: 12px;
             margin-bottom: 10px;
@@ -527,17 +537,7 @@
             gap: 10px;
         }
 
-        .cart-item-title {
-            font-weight: 600;
-            font-size: 0.92rem;
-        }
-
-        .cart-item-sub {
-            font-size: 0.78rem;
-            color: var(--muted);
-        }
-
-        .qty-controls {
+        .qty-box {
             display: flex;
             align-items: center;
             gap: 6px;
@@ -546,61 +546,47 @@
         .qty-btn {
             width: 26px;
             height: 26px;
-            border: 1px solid var(--border);
-            background: var(--surface-alt);
+            border: 1px solid var(--border-subtle);
+            background: var(--mtss-surface);
             border-radius: 4px;
             font-weight: 700;
             cursor: pointer;
         }
 
-        .form-group {
+        .field {
             margin-top: 12px;
         }
 
-        .form-group label {
+        .field label {
             display: block;
-            font-size: 0.78rem;
-            font-weight: 600;
+            font-size: 0.76rem;
+            font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.04em;
-            color: var(--charcoal);
             margin-bottom: 4px;
         }
 
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
+        .field input, .field select, .field textarea {
             width: 100%;
             padding: 9px 11px;
-            border: 1px solid var(--border);
+            border: 1px solid var(--border-subtle);
             border-radius: var(--radius);
             font-family: inherit;
             font-size: 0.9rem;
         }
 
-        .drawer-footer {
-            border-top: 1px solid var(--border);
+        .drawer-foot {
+            background: var(--mtss-surface);
+            border-top: 1px solid var(--border-subtle);
             padding: 16px 20px;
-            background: var(--surface-alt);
         }
 
-        .total-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            margin-bottom: 12px;
-        }
-
-        .total-row strong {
-            font-size: 1.25rem;
-        }
-
-        /* Modal for Summary */
+        /* Summary Modal */
         .modal-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.65);
-            z-index: 80;
+            background: rgba(17, 19, 23, 0.72);
+            z-index: 85;
             display: none;
             align-items: center;
             justify-content: center;
@@ -611,8 +597,8 @@
             display: flex;
         }
 
-        .modal {
-            background: var(--surface);
+        .modal-card {
+            background: var(--mtss-white);
             border-radius: var(--radius);
             max-width: 560px;
             width: 100%;
@@ -621,72 +607,68 @@
             overflow-y: auto;
         }
 
-        .summary-box {
-            background: var(--surface-alt);
-            border: 1px solid var(--border);
+        .summary-pre {
+            background: var(--mtss-surface);
+            border: 1px solid var(--border-subtle);
             border-radius: var(--radius);
             padding: 14px;
             margin: 14px 0;
-            font-size: 0.88rem;
+            font-size: 0.85rem;
             white-space: pre-line;
         }
 
-        /* Footer */
+        /* Footer & Regulatory Signals */
         footer {
-            background: var(--black);
-            color: #C5CDD6;
-            padding: 36px 20px;
-            border-top: 3px solid var(--crimson);
+            background: var(--mtss-black);
+            color: var(--mtss-silver);
+            padding: 40px 20px;
+            border-top: 4px solid var(--mtss-red);
         }
 
         .footer-inner {
             max-width: 1280px;
             margin: 0 auto;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
             gap: 24px;
             font-size: 0.88rem;
         }
 
         footer h3 {
-            color: #FFFFFF;
-            font-size: 1.2rem;
+            color: var(--mtss-white);
+            font-size: 1.25rem;
             margin-bottom: 10px;
         }
 
         footer a {
-            color: #FFFFFF;
+            color: var(--mtss-white);
             text-decoration: none;
         }
 
-        @media (max-width: 860px) {
-            .hero-inner {
-                grid-template-columns: 1fr;
-            }
+        .reg-list {
+            list-style: none;
+            margin-top: 6px;
         }
 
-        @media print {
-            header, .topbar, .hero, .store-controls, .container, footer, .drawer-backdrop {
-                display: none !important;
-            }
-            .modal-backdrop {
-                position: static;
-                background: none;
-                display: block !important;
-            }
-            .modal {
-                box-shadow: none;
-                max-width: 100%;
+        .reg-list li {
+            margin-bottom: 6px;
+            padding-left: 10px;
+            border-left: 2px solid var(--mtss-red);
+        }
+
+        @media (max-width: 880px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
 <body>
-    <div class="topbar">
-        <div class="topbar-inner">
-            <span>HQ: <strong>Shop No. 05 City Centre Building, 08 Luttig Street, Roodepoort, 1724</strong></span>
+    <div class="emergency-strip">
+        <div class="emergency-inner">
+            <span>HQ: <strong>21 Dodge Street, Aureus, Randfontein, 1759</strong></span>
             <div class="mono">
-                Office: <a href="tel:0110507244">011 050 7244</a> &nbsp;|&nbsp;
+                24/7 Dispatch &amp; Office: <a href="tel:0110507244">011 050 7244</a> &nbsp;|&nbsp;
                 Guns &amp; Range: <a href="tel:0837465299">083 746 5299</a> &nbsp;|&nbsp;
                 <a href="mailto:info@masutha.co.za">info@masutha.co.za</a>
             </div>
@@ -695,153 +677,165 @@
 
     <header>
         <div class="header-inner">
-            <a href="#" class="logo-lockup">
-                <svg width="46" height="46" viewBox="0 0 64 64" aria-label="MTSS Logo">
-                    <circle cx="32" cy="32" r="29" fill="#111111" stroke="#C8102E" stroke-width="3" />
-                    <ellipse cx="32" cy="34" rx="18" ry="10" fill="none" stroke="#FFFFFF" stroke-width="2.5" />
-                    <circle cx="32" cy="34" r="5" fill="#C8102E" />
-                    <line x1="32" y1="20" x2="32" y2="48" stroke="#FFFFFF" stroke-width="1.4" />
-                    <line x1="12" y1="34" x2="52" y2="34" stroke="#FFFFFF" stroke-width="1.4" />
-                    <text x="32" y="18" text-anchor="middle" fill="#FF3B5C" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="14">MTSS</text>
+            <!-- Master Logo SVG (Light Mode: dark eye strokes & SERVICES text, red MTSS & sub-banner) -->
+            <a href="#" class="logo-lockup" aria-label="MTSS Services (Pty) Ltd Home">
+                <svg width="176" height="54" viewBox="0 0 220 68" role="img" aria-label="MTSS Services Logo">
+                    <path d="M 28 24 Q 110 2 192 24" fill="none" stroke="#D91E18" stroke-width="13" stroke-linecap="round" />
+                    <text x="110" y="21" text-anchor="middle" fill="#D91E18" font-family="Rajdhani, sans-serif" font-weight="700" font-size="22" letter-spacing="3">MTSS</text>
+                    <path d="M 18 36 Q 110 18 202 36" fill="none" stroke="#111317" stroke-width="3.2" stroke-linecap="round" />
+                    <path d="M 36 44 Q 110 56 188 30" fill="none" stroke="#111317" stroke-width="3" stroke-linecap="round" />
+                    <ellipse cx="110" cy="36" rx="22" ry="11" fill="#FFFFFF" stroke="#111317" stroke-width="2.4" />
+                    <circle cx="110" cy="36" r="8" fill="#CBD2D9" />
+                    <circle cx="110" cy="36" r="4.5" fill="#111317" />
+                    <circle cx="107.5" cy="33.5" r="1.6" fill="#FFFFFF" />
+                    <text x="134" y="49" fill="#111317" font-family="Inter, sans-serif" font-weight="700" font-size="8.2">SERVICES (Pty) Ltd</text>
+                    <rect x="24" y="53" width="172" height="13" rx="2" fill="#D91E18" />
+                    <text x="110" y="62.5" text-anchor="middle" fill="#FFFFFF" font-family="Rajdhani, sans-serif" font-weight="700" font-size="9.5" letter-spacing="1.2">TRAINING, EMS, GUNSHOP &amp; RANGE</text>
                 </svg>
-                <div class="logo-text">
-                    <strong>MTSS</strong>
-                    <span>Masutha Training &amp; Security Services</span>
-                </div>
             </a>
 
-            <div class="header-actions">
-                <a href="#hq-booking" class="btn btn-outline">Guns &amp; Range HQ</a>
+            <div style="display:flex; align-items:center; gap:10px;">
+                <a href="#catalog" class="btn btn-dark">Divisions &amp; Store</a>
                 <button id="openCartBtn" class="btn btn-primary" type="button">
-                    Enrollment Cart <span id="cartCount" class="cart-badge">0</span>
+                    Cart <span id="cartCount" class="cart-badge">0</span>
                 </button>
             </div>
         </div>
     </header>
 
     <section class="hero">
+        <div id="swarm-canvas-wrap"></div>
         <div class="hero-inner">
             <div>
-                <div class="kicker mono">IRON SHARPENS IRON • ACCREDITED TRAINING &amp; COMPETENCY</div>
-                <h1>YOUR 1ST STOP <span>SECURITY TRAINING</span>, SOLUTIONS &amp; COMPETENCY</h1>
+                <div class="hero-kicker mono">MTSS SERVICES GROUP • AUREUS, RANDFONTEIN</div>
+                <h1>SECURITY TRAINING, <span>EMS AMBULANCES</span>, GUNSHOP &amp; RANGE</h1>
                 <p>
-                    Enroll online for PSIRA security grades, SASSETA accredited courses, MICTSETA end-user computing,
-                    and firearm competency training—or schedule a firearms, ammunition, and shooting range visit at our Roodepoort HQ.
+                    Unified tactical protection, accredited training, emergency medical response, licensed firearms &amp; ammunition,
+                    and shooting range facilities operating from <strong>21 Dodge Street, Aureus, Randfontein, 1759</strong>.
                 </p>
                 <div class="hero-ctas">
-                    <a href="#catalog" class="btn btn-primary">Browse Courses &amp; Packages</a>
-                    <a href="#hq-booking" class="btn btn-outline">Book Guns &amp; Range at HQ</a>
-                </div>
-                <div class="accreditations">
-                    <span class="acc-pill">PSIRA Training &amp; Registration</span>
-                    <span class="acc-pill">SASSETA Accredited</span>
-                    <span class="acc-pill">MICTSETA Accredited</span>
-                    <span class="acc-pill">Firearm Competency &amp; Range</span>
+                    <a href="#catalog" class="btn btn-primary">Explore Store &amp; Courses</a>
+                    <a href="#division-hub" class="btn btn-outline-light">Select Division</a>
                 </div>
             </div>
 
-            <aside id="hq-booking" class="hq-card">
-                <h2>Roodepoort Headquarters &amp; Range</h2>
-                <div class="hq-row">
+            <aside class="hq-panel">
+                <h2>Headquarters &amp; Dispatch</h2>
+                <div class="hq-item">
                     <strong>Physical Address</strong>
-                    Shop No. 05 City Centre Building, 08 Luttig Street, Roodepoort, 1724
+                    21 Dodge Street, Aureus, Randfontein, 1759
                 </div>
-                <div class="hq-row">
-                    <strong>Office &amp; Training Desk</strong>
-                    <span class="mono">011 050 7244</span> &bull; <a href="mailto:info@masutha.co.za" style="color:#FF8FA0;">info@masutha.co.za</a>
+                <div class="hq-item">
+                    <strong>Office &amp; Dispatch</strong>
+                    <span class="mono">011 050 7244</span> &bull; <a href="mailto:info@masutha.co.za" style="color:#FF8C88;">info@masutha.co.za</a>
                 </div>
-                <div class="hq-row">
-                    <strong>Guns, Ammunition &amp; Complaints</strong>
-                    <span class="mono">083 746 5299</span> / <span class="mono">083 508 1379</span> &bull; <a href="mailto:guns@masutha.co.za" style="color:#FF8FA0;">guns@masutha.co.za</a>
+                <div class="hq-item">
+                    <strong>Firearms, Range &amp; Complaints</strong>
+                    <span class="mono">083 746 5299</span> / <span class="mono">083 508 1379</span> &bull; <a href="mailto:guns@masutha.co.za" style="color:#FF8C88;">guns@masutha.co.za</a>
                 </div>
-                <p style="font-size:0.8rem; color:#B5C0CC; margin-top:12px;">
-                    Firearms and ammunition are available exclusively at our Roodepoort HQ subject to legal and competency requirements.
-                </p>
             </aside>
         </div>
     </section>
 
-    <main id="catalog" class="container">
-        <div class="store-controls">
-            <div class="controls-top">
-                <input id="searchInput" class="search-input" type="search" placeholder="Search courses, PSIRA grades, SASSETA, firearm combos, or range..." />
-                <span id="resultCount" class="mono" style="font-size:0.82rem; color:var(--muted);"></span>
+    <section id="division-hub" class="division-hub">
+        <div class="hub-inner">
+            <h2 style="font-size:1.55rem;">MTSS Division Hub</h2>
+            <p style="font-size:0.9rem; color:var(--text-muted);">Choose a division to filter courses, ambulance standby/response, gunshop inquiries, or range bookings.</p>
+            <div class="hub-grid">
+                <button type="button" class="div-card active" data-div="All">
+                    <h3>All Divisions</h3>
+                    <p>View PSIRA, SASSETA, MICTSETA, EMS, Gunshop &amp; Range options.</p>
+                </button>
+                <button type="button" class="div-card" data-div="Security Training">
+                    <h3>Security Training</h3>
+                    <p>PSIRA grades, SASSETA qualifications, MICTSETA &amp; firearm competency.</p>
+                </button>
+                <button type="button" class="div-card ems" data-div="Ambulances">
+                    <h3>Ambulances &amp; EMS</h3>
+                    <p>Emergency dispatch, event medical standby, and first aid/OHS.</p>
+                </button>
+                <button type="button" class="div-card range" data-div="Gunshop & Range">
+                    <h3>Gunshop &amp; Shooting Range</h3>
+                    <p>HQ firearms, ammunition, and shooting range lane bookings.</p>
+                </button>
             </div>
-            <div id="categoryTabs" class="tabs"></div>
+        </div>
+    </section>
+
+    <main id="catalog" class="container">
+        <div class="store-toolbar">
+            <div class="toolbar-row">
+                <input id="searchInput" class="search-box" type="search" placeholder="Search courses, PSIRA grades, EMS, firearms, combos, or range..." />
+                <span id="itemCounter" class="mono" style="font-size:0.82rem; color:var(--text-muted);"></span>
+            </div>
+            <div id="categoryPills" class="filter-pills"></div>
         </div>
 
-        <div id="complianceNotice" class="notice-banner">
-            <strong>Compliance Notice:</strong> Firearm competency courses require valid South African identification. Firearms, ammunition, and shooting range sessions are handled directly at <strong>Shop No. 05 City Centre Building, 08 Luttig Street, Roodepoort</strong> via <span class="mono">guns@masutha.co.za</span> or <span class="mono">083 746 5299</span>.
+        <div id="complianceBanner" class="compliance-box">
+            <strong>Regulatory &amp; Compliance Notice:</strong> Firearm competency applicants require valid South African ID.
+            Firearms, ammunition, and shooting range bookings are handled at <strong>21 Dodge Street, Aureus, Randfontein, 1759</strong>
+            in accordance with SAPS / Firearms Control Act (FCA) requirements (<span class="mono">guns@masutha.co.za</span> / <span class="mono">083 746 5299</span>).
         </div>
 
-        <div id="catalogContainer"></div>
+        <div id="catalogSections"></div>
     </main>
 
-    <!-- Slide-Over Cart Drawer -->
-    <div id="cartDrawer" class="drawer-backdrop" role="dialog" aria-modal="true" aria-label="Enrollment Cart">
+    <!-- Cart Drawer -->
+    <div id="cartDrawer" class="drawer-backdrop" role="dialog" aria-modal="true" aria-label="Enrollment & Booking Cart">
         <div class="drawer">
-            <div class="drawer-header">
-                <h2 style="font-size:1.4rem;">Enrollment &amp; Booking Cart</h2>
-                <button id="closeCartBtn" class="close-btn" type="button" aria-label="Close cart">&times;</button>
+            <div class="drawer-head">
+                <h2 style="font-size:1.35rem;">MTSS Enrollment &amp; Booking Cart</h2>
+                <button id="closeCartBtn" class="close-x" type="button" aria-label="Close cart">&times;</button>
             </div>
             <div class="drawer-body">
-                <div id="cartItems"></div>
-
-                <form id="checkoutForm">
-                    <div class="form-group">
-                        <label for="studentName">Full Name *</label>
-                        <input id="studentName" type="text" required placeholder="e.g. Thabo Masutha" />
-                    </div>
-                    <div class="form-group">
-                        <label for="idNumber">SA ID / Passport Number *</label>
-                        <input id="idNumber" type="text" required placeholder="For training & competency registration" />
-                    </div>
-                    <div class="form-group">
-                        <label for="phoneInput">Phone / WhatsApp Number *</label>
-                        <input id="phoneInput" type="tel" required placeholder="e.g. 082 000 0000" />
-                    </div>
-                    <div class="form-group">
-                        <label for="emailInput">Email Address</label>
-                        <input id="emailInput" type="email" placeholder="student@example.com" />
-                    </div>
-                    <div class="form-group">
-                        <label for="paymentMethod">Payment / Booking Preference</label>
-                        <select id="paymentMethod">
-                            <option value="EFT / Bank Transfer">EFT / Bank Transfer</option>
-                            <option value="Pay at Roodepoort HQ">Pay at Roodepoort HQ</option>
-                            <option value="Request Pro-Forma Invoice">Request Pro-Forma Invoice</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="notesInput">Preferred Start Date / Firearm or Range Notes</label>
-                        <textarea id="notesInput" rows="2" placeholder="Optional notes..."></textarea>
-                    </div>
-                </form>
-            </div>
-            <div class="drawer-footer">
-                <div class="total-row">
-                    <span>Estimated Total</span>
-                    <strong id="cartTotal" class="mono">R 0.00</strong>
+                <div id="cartList"></div>
+                <div class="field">
+                    <label for="custName">Full Name *</label>
+                    <input id="custName" type="text" required placeholder="Full name" />
                 </div>
-                <button id="generateSummaryBtn" class="btn btn-primary" style="width:100%;" type="button">
-                    Generate Enrollment Summary
-                </button>
+                <div class="field">
+                    <label for="custId">SA ID / Passport Number *</label>
+                    <input id="custId" type="text" required placeholder="ID or passport number" />
+                </div>
+                <div class="field">
+                    <label for="custPhone">Phone / WhatsApp *</label>
+                    <input id="custPhone" type="tel" required placeholder="e.g. 083 000 0000" />
+                </div>
+                <div class="field">
+                    <label for="custPayment">Payment / Booking Option</label>
+                    <select id="custPayment">
+                        <option value="EFT / Bank Transfer">EFT / Bank Transfer</option>
+                        <option value="Pay at Aureus HQ">Pay at Aureus HQ (21 Dodge St)</option>
+                        <option value="Request Pro-Forma Invoice">Request Pro-Forma Invoice</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="custNotes">Preferred Date / Division Notes</label>
+                    <textarea id="custNotes" rows="2" placeholder="Start date, ambulance standby details, or range/gunshop notes..."></textarea>
+                </div>
+            </div>
+            <div class="drawer-foot">
+                <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:12px;">
+                    <span>Estimated Total</span>
+                    <strong id="cartTotal" class="mono" style="font-size:1.25rem;">R 0.00</strong>
+                </div>
+                <button id="checkoutBtn" class="btn btn-primary" style="width:100%;" type="button">Generate Booking Summary</button>
             </div>
         </div>
     </div>
 
-    <!-- Order Summary Modal -->
-    <div id="summaryModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Enrollment Summary">
-        <div class="modal">
+    <!-- Summary Modal -->
+    <div id="summaryModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Booking Summary">
+        <div class="modal-card">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-                <h2 style="font-size:1.5rem;">MTSS Enrollment &amp; Booking Summary</h2>
-                <button id="closeModalBtn" class="close-btn" style="color:var(--text);" type="button">&times;</button>
+                <h2 style="font-size:1.45rem;">MTSS Booking &amp; Enrollment Summary</h2>
+                <button id="closeSummaryBtn" class="close-x" style="color:var(--mtss-black);" type="button">&times;</button>
             </div>
-            <div id="summaryContent" class="summary-box mono"></div>
+            <div id="summaryText" class="summary-pre mono"></div>
             <div style="display:flex; flex-wrap:wrap; gap:10px;">
-                <a id="whatsappOrderLink" class="btn btn-primary" target="_blank" rel="noopener">Send via WhatsApp</a>
-                <a id="emailOrderLink" class="btn btn-dark">Send via Email</a>
-                <button onclick="window.print()" class="btn btn-outline" style="color:var(--text); border-color:var(--border);" type="button">Print / Save PDF</button>
+                <a id="waLink" class="btn btn-primary" target="_blank" rel="noopener">Send via WhatsApp</a>
+                <a id="mailLink" class="btn btn-dark">Send via Email</a>
+                <button onclick="window.print()" class="btn" style="border:1px solid var(--border-subtle);" type="button">Print Summary</button>
             </div>
         </div>
     </div>
@@ -849,291 +843,601 @@
     <footer>
         <div class="footer-inner">
             <div>
-                <h3>MTSS</h3>
-                <p>Masutha Training &amp; Security Services — Your 1st Stop Security Training, Solutions and Competency.</p>
+                <h3>MTSS Services (Pty) Ltd</h3>
+                <p>Unified security training, ambulance &amp; EMS response, gunshop, and shooting range operations in Randfontein.</p>
                 <p class="mono" style="margin-top:8px; font-size:0.8rem;">"Iron Sharpens Iron"</p>
             </div>
             <div>
                 <h3>Headquarters</h3>
-                <p>Shop No. 05 City Centre Building<br />08 Luttig Street, Roodepoort, 1724</p>
+                <p>21 Dodge Street<br />Aureus, Randfontein, 1759</p>
+                <p class="mono" style="margin-top:8px;">
+                    Office: <a href="tel:0110507244">011 050 7244</a><br />
+                    Guns/Complaints: <a href="tel:0837465299">083 746 5299</a><br />
+                    Direct: <a href="tel:0835081379">083 508 1379</a>
+                </p>
             </div>
             <div>
-                <h3>Contact &amp; Firearms Desk</h3>
-                <p class="mono">
-                    Office: 011 050 7244<br />
-                    Guns &amp; Complaints: 083 746 5299<br />
-                    Direct: 083 508 1379<br />
-                    Email: info@masutha.co.za<br />
-                    Guns: guns@masutha.co.za
-                </p>
+                <h3>Regulatory &amp; Compliance</h3>
+                <ul class="reg-list">
+                    <li><strong>Security Training:</strong> PSIRA &amp; SASSETA / MICTSETA accredited training</li>
+                    <li><strong>Ambulances &amp; EMS:</strong> HPCSA / Provincial EMS licensing standards</li>
+                    <li><strong>Gunshop &amp; Range:</strong> SAPS / Firearms Control Act (FCA) compliant</li>
+                </ul>
             </div>
         </div>
     </footer>
 
+    <!-- Three.js Particle Swarm Animation -->
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+        import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+        import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+        import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+        import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+        import { GPUComputationRenderer } from 'three/addons/misc/GPUComputationRenderer.js';
+
+        const container = document.getElementById('swarm-canvas-wrap');
+        if (container) {
+            const COUNT = 20000;
+            const SPEED_MULT = 1;
+            const AUTO_SPIN = true;
+            const PHYSICS_MODE = 'lerp';
+            const STIFFNESS = 2;
+            const DAMPING = 0.08;
+            const NOISE_STRENGTH = 0;
+            const MOUSE_MODE = 'none';
+            const MOUSE_INFLUENCE = 2.5;
+
+            const width = container.clientWidth || window.innerWidth;
+            const height = container.clientHeight || 420;
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(60, width / height, 0.1, 2000);
+            camera.position.set(0, 0, 100);
+
+            const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', alpha: true });
+            renderer.setSize(width, height);
+            container.appendChild(renderer.domElement);
+
+            const controls = new OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.enableZoom = false;
+            controls.autoRotate = AUTO_SPIN;
+            controls.autoRotateSpeed = 2.0;
+
+            const composer = new EffectComposer(renderer);
+            composer.addPass(new RenderPass(scene, camera));
+
+            const bloomPass = new UnrealBloomPass(new THREE.Vector2(width, height), 1.5, 0.4, 0.85);
+            bloomPass.strength = 0.5;
+            bloomPass.radius = 0.3;
+            bloomPass.threshold = 0.25;
+            composer.addPass(bloomPass);
+
+            const BgCompositeShader = {
+                uniforms: {
+                    tDiffuse: { value: null },
+                    bgColor: { value: new THREE.Color('#111317') }
+                },
+                vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+                fragmentShader: `
+                    uniform sampler2D tDiffuse;
+                    uniform vec3 bgColor;
+                    varying vec2 vUv;
+                    void main() {
+                        vec4 texel = texture2D(tDiffuse, vUv);
+                        float alpha = clamp(max(texel.r, max(texel.g, texel.b)), 0.0, 1.0);
+                        gl_FragColor = vec4(texel.rgb + bgColor * (1.0 - alpha), 1.0);
+                    }
+                `
+            };
+            const bgCompositePass = new ShaderPass(BgCompositeShader);
+            composer.addPass(bgCompositePass);
+            composer.passes[composer.passes.length - 1].renderToScreen = true;
+
+            const dummy = new THREE.Object3D();
+            const color = new THREE.Color();
+            const target = new THREE.Vector3();
+
+            const geometry = new THREE.TetrahedronGeometry(0.25).clone();
+            const W = Math.ceil(Math.sqrt(COUNT));
+            const H = W;
+            const references = new Float32Array(COUNT * 2);
+            for (let i = 0; i < COUNT; i++) {
+                references[i * 2] = ((i % W) + 0.5) / W;
+                references[i * 2 + 1] = (Math.floor(i / W) + 0.5) / H;
+            }
+            geometry.setAttribute('reference', new THREE.InstancedBufferAttribute(references, 2));
+
+            const scales = new Float32Array(COUNT);
+            const opacities = new Float32Array(COUNT);
+            for (let i = 0; i < COUNT; i++) { scales[i] = 1.0; opacities[i] = 1.0; }
+            geometry.setAttribute('instanceScale', new THREE.InstancedBufferAttribute(scales, 1));
+            geometry.setAttribute('instanceOpacity', new THREE.InstancedBufferAttribute(opacities, 1));
+
+            const material = new THREE.MeshBasicMaterial({ color: 0xffffff });
+            material.onBeforeCompile = (shader) => {
+                shader.uniforms.texturePosition = { value: null };
+                shader.uniforms.gpgpuEnabled = { value: 1.0 };
+                material.userData.shader = shader;
+
+                shader.vertexShader = `
+                    attribute vec2 reference;
+                    attribute float instanceScale;
+                    attribute float instanceOpacity;
+                    varying float vInstanceOpacity;
+                    uniform sampler2D texturePosition;
+                    uniform float gpgpuEnabled;
+                ` + shader.vertexShader;
+
+                shader.vertexShader = shader.vertexShader.replace(
+                    '#include <project_vertex>',
+                    `
+                    vec4 mvPosition = vec4( transformed, 1.0 );
+                    #ifdef USE_BATCHING
+                        mvPosition = batchingMatrix * mvPosition;
+                    #endif
+                    #ifdef USE_INSTANCING
+                        mvPosition.xyz *= instanceScale;
+                        vInstanceOpacity = instanceOpacity;
+                        mat4 m = instanceMatrix;
+                        if (gpgpuEnabled > 0.5) {
+                            m[3] = vec4(0.0, 0.0, 0.0, 1.0);
+                        }
+                        mvPosition = m * mvPosition;
+                        if (gpgpuEnabled > 0.5) {
+                            mvPosition.xyz += texture2D(texturePosition, reference).xyz;
+                        } else {
+                            mvPosition.xyz += vec3(instanceMatrix[3][0], instanceMatrix[3][1], instanceMatrix[3][2]);
+                        }
+                    #endif
+                    mvPosition = modelViewMatrix * mvPosition;
+                    gl_Position = projectionMatrix * mvPosition;
+                    `
+                );
+
+                shader.fragmentShader = `varying float vInstanceOpacity;\n` + shader.fragmentShader;
+                shader.fragmentShader = shader.fragmentShader.replace(
+                    '#include <color_fragment>',
+                    `#include <color_fragment>\ndiffuseColor.a *= vInstanceOpacity;`
+                );
+            };
+            material.needsUpdate = true;
+
+            const instancedMesh = new THREE.InstancedMesh(geometry, material, COUNT);
+            instancedMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+            scene.add(instancedMesh);
+
+            const positions = [];
+            const targets = [];
+            for (let i = 0; i < COUNT; i++) {
+                const p = new THREE.Vector3((Math.random() - 0.5) * 100, (Math.random() - 0.5) * 100, (Math.random() - 0.5) * 100);
+                positions.push(p.clone());
+                targets.push(p.clone());
+                instancedMesh.setColorAt(i, color.setHex(0xD91E18));
+            }
+
+            const targetTex = new THREE.DataTexture(new Float32Array(W * H * 4), W, H, THREE.RGBAFormat, THREE.FloatType);
+            function updateGPGPUTargets() {
+                const data = targetTex.image.data;
+                for (let i = 0; i < W * H; i++) {
+                    const idx = i * 4;
+                    if (i < COUNT && i < targets.length) {
+                        data[idx] = targets[i].x;
+                        data[idx + 1] = targets[i].y;
+                        data[idx + 2] = targets[i].z;
+                    } else {
+                        data[idx] = 999999.0;
+                        data[idx + 1] = 999999.0;
+                        data[idx + 2] = 999999.0;
+                    }
+                    data[idx + 3] = 1.0;
+                }
+                targetTex.needsUpdate = true;
+            }
+
+            const gpuCompute = new GPUComputationRenderer(W, H, renderer);
+            const dtPosition = gpuCompute.createTexture();
+            const dtVelocity = gpuCompute.createTexture();
+            const posArray = dtPosition.image.data;
+            const velArray = dtVelocity.image.data;
+
+            for (let i = 0; i < W * H; i++) {
+                const idx = i * 4;
+                posArray[idx] = (Math.random() - 0.5) * 100;
+                posArray[idx + 1] = (Math.random() - 0.5) * 100;
+                posArray[idx + 2] = (Math.random() - 0.5) * 100;
+                posArray[idx + 3] = 1.0;
+                velArray[idx] = 0.0; velArray[idx + 1] = 0.0; velArray[idx + 2] = 0.0; velArray[idx + 3] = 0.0;
+            }
+
+            const posShader = `
+                void main() {
+                    vec2 uv = gl_FragCoord.xy / resolution.xy;
+                    vec3 pos = texture2D(texturePosition, uv).xyz;
+                    vec3 vel = texture2D(textureVelocity, uv).xyz;
+                    pos += vel * 0.016;
+                    gl_FragColor = vec4(pos, 1.0);
+                }
+            `;
+
+            const velShader = `
+                uniform float uTime;
+                uniform float uDeltaTime;
+                uniform float uStiffness;
+                uniform float uDamping;
+                uniform float uNoiseStrength;
+                uniform int uPhysicsMode;
+                uniform int uMouseMode;
+                uniform float uMouseInfluence;
+                uniform vec3 uMouse3D;
+                uniform sampler2D textureTarget;
+                uniform vec3 uGravity;
+                uniform vec3 uShockwaveCenter;
+                uniform float uShockwaveForce;
+                uniform float uShockwaveRadius;
+
+                void main() {
+                    vec2 uv = gl_FragCoord.xy / resolution.xy;
+                    vec3 pos = texture2D(texturePosition, uv).xyz;
+                    vec3 vel = texture2D(textureVelocity, uv).xyz;
+                    vec3 target = texture2D(textureTarget, uv).xyz;
+                    vec3 force = -uStiffness * (pos - target);
+                    vel += force * uDeltaTime;
+                    vel *= (1.0 - uDamping);
+                    if (length(vel) > 800.0) vel = normalize(vel) * 800.0;
+                    gl_FragColor = vec4(vel, 1.0);
+                }
+            `;
+
+            const positionVariable = gpuCompute.addVariable('texturePosition', posShader, dtPosition);
+            const velocityVariable = gpuCompute.addVariable('textureVelocity', velShader, dtVelocity);
+            gpuCompute.setVariableDependencies(positionVariable, [positionVariable, velocityVariable]);
+            gpuCompute.setVariableDependencies(velocityVariable, [positionVariable, velocityVariable]);
+
+            const velocityUniforms = velocityVariable.material.uniforms;
+            velocityUniforms.uTime = { value: 0.0 };
+            velocityUniforms.uDeltaTime = { value: 0.016 };
+            velocityUniforms.uPhysicsMode = { value: PHYSICS_MODE === 'lerp' ? 0 : 1 };
+            velocityUniforms.uMouseMode = { value: MOUSE_MODE === 'none' ? 0 : 1 };
+            velocityUniforms.uMouseInfluence = { value: MOUSE_INFLUENCE };
+            velocityUniforms.uMouse3D = { value: new THREE.Vector3() };
+            velocityUniforms.textureTarget = { value: targetTex };
+            velocityUniforms.uStiffness = { value: STIFFNESS };
+            velocityUniforms.uDamping = { value: DAMPING };
+            velocityUniforms.uNoiseStrength = { value: NOISE_STRENGTH };
+            velocityUniforms.uGravity = { value: new THREE.Vector3() };
+            velocityUniforms.uShockwaveCenter = { value: new THREE.Vector3() };
+            velocityUniforms.uShockwaveForce = { value: 0.0 };
+            velocityUniforms.uShockwaveRadius = { value: 0.0 };
+            gpuCompute.init();
+
+            const clock = new THREE.Clock();
+            const palette = [new THREE.Color(0xD91E18), new THREE.Color(0xCBD2D9), new THREE.Color(0xFFFFFF)];
+
+            function animate() {
+                requestAnimationFrame(animate);
+                const delta = clock.getDelta();
+                const time = clock.getElapsedTime() * SPEED_MULT;
+                controls.update();
+
+                for (let i = 0; i < COUNT; i++) {
+                    const t = time + i * 0.0001;
+                    target.set(Math.cos(t * 3) * 30, Math.sin(t * 2) * 30, Math.sin(t * 5) * 30);
+                    targets[i].copy(target);
+                    positions[i].lerp(targets[i], 0.1);
+
+                    dummy.position.set(0, 0, 0);
+                    dummy.rotation.set(0, 0, 0);
+                    dummy.updateMatrix();
+                    instancedMesh.setMatrixAt(i, dummy.matrix);
+                    instancedMesh.setColorAt(i, palette[i % palette.length]);
+                }
+
+                instancedMesh.instanceColor.needsUpdate = true;
+                updateGPGPUTargets();
+                velocityUniforms.uTime.value = time;
+                velocityUniforms.uDeltaTime.value = delta;
+                gpuCompute.compute();
+
+                const posTexture = gpuCompute.getCurrentRenderTarget(positionVariable).texture;
+                if (material.userData.shader) {
+                    material.userData.shader.uniforms.texturePosition.value = posTexture;
+                    material.userData.shader.uniforms.gpgpuEnabled.value = 1.0;
+                }
+
+                instancedMesh.instanceMatrix.needsUpdate = true;
+                composer.render(delta);
+            }
+            animate();
+
+            window.addEventListener('resize', () => {
+                const w = container.clientWidth || window.innerWidth;
+                const h = container.clientHeight || 420;
+                camera.aspect = w / h;
+                camera.updateProjectionMatrix();
+                renderer.setSize(w, h);
+                composer.setSize(w, h);
+                bloomPass.resolution.set(w, h);
+            });
+        }
+    </script>
+
+    <!-- MTSS Store & Division Logic -->
     <script>
-        const ITEMS = [
-            // PSIRA
-            { id: 'psira-edc', category: 'PSIRA Courses', tag: 'PSIRA', duration: '3 Weeks', price: 1600, name: 'Grade E D C', desc: 'Foundational security officer grades E, D, and C training package.' },
-            { id: 'psira-reg', category: 'PSIRA Courses', tag: 'PSIRA', duration: '6 Weeks', price: 450, name: 'PSIRA Registration', desc: 'Registration support and processing with PSIRA.' },
-            { id: 'psira-e', category: 'PSIRA Courses', tag: 'PSIRA', duration: '1 Week', price: 600, name: 'Grade E', desc: 'Entry-level security guarding course.' },
-            { id: 'psira-d', category: 'PSIRA Courses', tag: 'PSIRA', duration: '1 Week', price: 600, name: 'Grade D', desc: 'Access control and patrol security grading.' },
-            { id: 'psira-c', category: 'PSIRA Courses', tag: 'PSIRA', duration: '1 Week', price: 650, name: 'Grade C', desc: 'Intermediate security operations and guarding grade.' },
-            { id: 'psira-b', category: 'PSIRA Courses', tag: 'PSIRA', duration: '1 Week', price: 1000, name: 'Grade B', desc: 'Senior security officer and supervisory training.' },
-            { id: 'psira-a', category: 'PSIRA Courses', tag: 'PSIRA', duration: '1 Week', price: 1000, name: 'Grade A', desc: 'Management and advanced security leadership grading.' },
-            { id: 'psira-renew', category: 'PSIRA Courses', tag: 'PSIRA', duration: 'Service', price: 200, name: 'PSIRA Collection / Renewal', desc: 'Assistance with PSIRA certificate collection or renewal.' },
+        const CATALOG = [
+            // Security Training — PSIRA
+            { id: 'psira-edc', division: 'Security Training', category: 'PSIRA Training', badge: 'PSIRA', duration: '3 Weeks', price: 1600, name: 'Grade E D C', desc: 'Security grades E, D, and C foundational training package.' },
+            { id: 'psira-reg', division: 'Security Training', category: 'PSIRA Training', badge: 'PSIRA', duration: '6 Weeks', price: 450, name: 'PSIRA Registration', desc: 'Registration support and processing with PSIRA.' },
+            { id: 'psira-e', division: 'Security Training', category: 'PSIRA Training', badge: 'PSIRA', duration: '1 Week', price: 600, name: 'Grade E', desc: 'Entry-level security guarding course.' },
+            { id: 'psira-d', division: 'Security Training', category: 'PSIRA Training', badge: 'PSIRA', duration: '1 Week', price: 600, name: 'Grade D', desc: 'Access control and patrol security grading.' },
+            { id: 'psira-c', division: 'Security Training', category: 'PSIRA Training', badge: 'PSIRA', duration: '1 Week', price: 650, name: 'Grade C', desc: 'Intermediate security operations and guarding grade.' },
+            { id: 'psira-b', division: 'Security Training', category: 'PSIRA Training', badge: 'PSIRA', duration: '1 Week', price: 1000, name: 'Grade B', desc: 'Senior security officer and supervisory training.' },
+            { id: 'psira-a', division: 'Security Training', category: 'PSIRA Training', badge: 'PSIRA', duration: '1 Week', price: 1000, name: 'Grade A', desc: 'Management and advanced security leadership grading.' },
+            { id: 'psira-renew', division: 'Security Training', category: 'PSIRA Training', badge: 'PSIRA', duration: 'Service', price: 200, name: 'PSIRA Collection / Renewal', desc: 'Assistance with PSIRA certificate collection or renewal.' },
 
-            // SASSETA
-            { id: 'sass-nkp', category: 'SASSETA Courses', tag: 'SASSETA', duration: '3 Weeks', price: 3500, name: 'National Keypoint', desc: 'Accredited National Key Point protection training.' },
-            { id: 'sass-fire', category: 'SASSETA Courses', tag: 'SASSETA', duration: '2 Days', price: 1000, name: 'Basic Fire Fighting', desc: 'Practical and theoretical workplace fire prevention and response.' },
-            { id: 'sass-fa', category: 'SASSETA Courses', tag: 'SASSETA', duration: '2 Days', price: 1000, name: 'Basic First Aid', desc: 'Essential emergency medical response and first aid.' },
-            { id: 'sass-gsp', category: 'SASSETA Courses', tag: 'SASSETA', duration: '1 Year', price: 12000, name: 'General Security Practice', desc: 'Comprehensive 1-year security practice qualification.' },
-            { id: 'sass-fet', category: 'SASSETA Courses', tag: 'SASSETA', duration: '1 Year', price: 12000, name: 'FET Security Practice', desc: 'Further education and training qualification in security practice.' },
-            { id: 'sass-hiv', category: 'SASSETA Courses', tag: 'SASSETA', duration: 'Short Course', price: 1500, name: 'Knowledge of HIV & AIDS', desc: 'Workplace awareness and health education module.' },
-            { id: 'sass-vip', category: 'SASSETA Courses', tag: 'SASSETA', duration: 'Specialized', price: 18000, name: 'Close Body Protection / VIP', desc: 'Close protection and executive security operations.' },
-            { id: 'sass-ctrl', category: 'SASSETA Courses', tag: 'SASSETA', duration: 'Operations', price: 2000, name: 'Control Room', desc: 'Monitoring, dispatch, and security control room operations.' },
-            { id: 'sass-ohs', category: 'SASSETA Courses', tag: 'SASSETA', duration: 'Compliance', price: 1000, name: 'Occupational Health & Safety', desc: 'Workplace OHS compliance and hazard management.' },
+            // Security Training — SASSETA & MICTSETA
+            { id: 'sass-nkp', division: 'Security Training', category: 'SASSETA & MICTSETA', badge: 'SASSETA', duration: '3 Weeks', price: 3500, name: 'National Keypoint', desc: 'Accredited National Key Point protection training.' },
+            { id: 'sass-gsp', division: 'Security Training', category: 'SASSETA & MICTSETA', badge: 'SASSETA', duration: '1 Year', price: 12000, name: 'General Security Practice', desc: 'Comprehensive 1-year security practice qualification.' },
+            { id: 'sass-fet', division: 'Security Training', category: 'SASSETA & MICTSETA', badge: 'SASSETA', duration: '1 Year', price: 12000, name: 'FET Security Practice', desc: 'Further education and training qualification in security practice.' },
+            { id: 'sass-vip', division: 'Security Training', category: 'SASSETA & MICTSETA', badge: 'SASSETA', duration: 'Specialized', price: 18000, name: 'Close Body Protection / VIP', desc: 'Close protection and executive security operations.' },
+            { id: 'sass-ctrl', division: 'Security Training', category: 'SASSETA & MICTSETA', badge: 'SASSETA', duration: 'Operations', price: 2000, name: 'Control Room', desc: 'Monitoring, dispatch, and security control room operations.' },
+            { id: 'mict-office', division: 'Security Training', category: 'SASSETA & MICTSETA', badge: 'MICTSETA', duration: '1 Year', price: 14950, name: 'NC: End User Computing (MS Office Level 3)', desc: '1-year accredited computer literacy and MS Office qualification.' },
 
-            // MICTSETA
-            { id: 'mict-office', category: 'MICTSETA Courses', tag: 'MICTSETA', duration: '1 Year', price: 14950, name: 'NC: End User Computing (MS Office Level 3)', desc: '1-year accredited computer literacy and MS Office qualification.' },
+            // Ambulances & EMS
+            { id: 'ems-dispatch', division: 'Ambulances', category: 'Ambulances & EMS', badge: 'EMS', badgeType: 'ems', duration: '24/7 Dispatch', price: 0, quoteOnly: true, name: '24/7 Emergency Ambulance Dispatch & Standby', desc: 'Rapid emergency medical response, patient transport, and event medical standby.' },
+            { id: 'sass-fire', division: 'Ambulances', category: 'Ambulances & EMS', badge: 'SASSETA', badgeType: 'ems', duration: '2 Days', price: 1000, name: 'Basic Fire Fighting', desc: 'Practical and theoretical workplace fire prevention and response.' },
+            { id: 'sass-fa', division: 'Ambulances', category: 'Ambulances & EMS', badge: 'SASSETA', badgeType: 'ems', duration: '2 Days', price: 1000, name: 'Basic First Aid', desc: 'Essential emergency medical response and first aid.' },
+            { id: 'sass-hiv', division: 'Ambulances', category: 'Ambulances & EMS', badge: 'SASSETA', badgeType: 'ems', duration: 'Short Course', price: 1500, name: 'Knowledge of HIV & AIDS', desc: 'Workplace awareness and health education module.' },
+            { id: 'sass-ohs', division: 'Ambulances', category: 'Ambulances & EMS', badge: 'SASSETA', badgeType: 'ems', duration: 'Compliance', price: 1000, name: 'Occupational Health & Safety', desc: 'Workplace OHS compliance and hazard management.' },
 
-            // Firearm Basic (Private Use)
-            { id: 'fa-law', category: 'Firearm: Basic (Private)', tag: 'Competency', duration: 'Legal', price: 500, name: 'Knowledge of Law (Legal)', desc: 'Firearms legislation and legal compliance module.' },
-            { id: 'fa-comp', category: 'Firearm: Basic (Private)', tag: 'Competency', duration: 'If Legal Done', price: 1350, name: 'Competency (If you have Legal)', desc: 'Competency training for applicants who already hold Legal.' },
-            { id: 'fa-1p', category: 'Firearm: Basic (Private)', tag: 'Competency', duration: 'Private + Legal', price: 1800, name: 'One Firearm (Private + Legal)', desc: 'Legal plus competency for one firearm (private use).' },
-            { id: 'fa-ro', category: 'Firearm: Basic (Private)', tag: 'Competency', duration: 'Range', price: 2700, name: 'Range Officer', desc: 'Shooting range safety and range officer training.' },
-            { id: 'fa-reg21', category: 'Firearm: Basic (Private)', tag: 'Competency', duration: 'Permit', price: 1200, name: 'Regulation 21', desc: 'Temporary authorization / Regulation 21 training.' },
-            { id: 'fa-c2p', category: 'Firearm: Basic (Private)', tag: 'Combo', duration: 'Private + Legal', price: 2800, name: 'Combo: Two (2) Firearms (Private + Legal)', desc: 'Combined package for two firearms (Private + Legal).' },
-            { id: 'fa-c3p', category: 'Firearm: Basic (Private)', tag: 'Combo', duration: 'Private + Legal', price: 3600, name: 'Combo: Three (3) Firearms (Private + Legal)', desc: 'Combined package for three firearms (Private + Legal).' },
-            { id: 'fa-c4p', category: 'Firearm: Basic (Private)', tag: 'Combo', duration: 'Private + Legal', price: 4500, name: 'Combo: Four (4) Firearms (Private + Legal)', desc: 'Combined package for four firearms (Private + Legal).' },
+            // Security Training — Firearm Competency
+            { id: 'fa-law', division: 'Security Training', category: 'Firearm Competency', badge: 'Competency', duration: 'Legal', price: 500, name: 'Knowledge of Law (Legal)', desc: 'Firearms legislation and legal compliance module.' },
+            { id: 'fa-comp', division: 'Security Training', category: 'Firearm Competency', badge: 'Competency', duration: 'If Legal Done', price: 1350, name: 'Competency (If you have Legal)', desc: 'Competency training for applicants who already hold Legal.' },
+            { id: 'fa-1p', division: 'Security Training', category: 'Firearm Competency', badge: 'Competency', duration: 'Private + Legal', price: 1800, name: 'One Firearm (Private + Legal)', desc: 'Legal plus competency for one firearm (private use).' },
+            { id: 'fa-reg21', division: 'Security Training', category: 'Firearm Competency', badge: 'Competency', duration: 'Permit', price: 1200, name: 'Regulation 21', desc: 'Temporary authorization / Regulation 21 training.' },
+            { id: 'fa-c2p', division: 'Security Training', category: 'Firearm Competency', badge: 'Combo', duration: 'Private + Legal', price: 2800, name: 'Combo: Two (2) Firearms (Private + Legal)', desc: 'Combined package for two firearms (Private + Legal).' },
+            { id: 'fa-c3p', division: 'Security Training', category: 'Firearm Competency', badge: 'Combo', duration: 'Private + Legal', price: 3600, name: 'Combo: Three (3) Firearms (Private + Legal)', desc: 'Combined package for three firearms (Private + Legal).' },
+            { id: 'fa-c4p', division: 'Security Training', category: 'Firearm Competency', badge: 'Combo', duration: 'Private + Legal', price: 4500, name: 'Combo: Four (4) Firearms (Private + Legal)', desc: 'Combined package for four firearms (Private + Legal).' },
+            { id: 'fa-b1u', division: 'Security Training', category: 'Firearm Competency', badge: 'Business', duration: 'Unit Std Only', price: 1500, name: 'One (1) Firearm (Business Purpose Unit Standard Only)', desc: 'Business purpose unit standard training for one firearm.' },
+            { id: 'fa-b1all', division: 'Security Training', category: 'Firearm Competency', badge: 'Business', duration: 'Bus + Priv + Legal', price: 2900, name: 'One (1) Firearm (Business + Private + Legal)', desc: 'Full business, private, and legal package for one firearm.' },
+            { id: 'fa-b2u', division: 'Security Training', category: 'Firearm Competency', badge: 'Business', duration: 'Unit Std Only', price: 2900, name: 'Two (2) Firearms (Business Purpose Unit Standards Only)', desc: 'Business purpose unit standards for two firearms.' },
+            { id: 'fa-b3u', division: 'Security Training', category: 'Firearm Competency', badge: 'Business', duration: 'Unit Std Only', price: 3800, name: 'Three (3) Firearms (Business Purpose Unit Standards Only)', desc: 'Business purpose unit standards for three firearms.' },
+            { id: 'fa-cb2', division: 'Security Training', category: 'Firearm Competency', badge: 'Combo', duration: 'Bus + Priv + Legal', price: 4600, name: 'Combo: Two (2) Firearms (Business + Private + Legal)', desc: 'Full combo for two firearms across business, private, and legal.' },
+            { id: 'fa-cb3', division: 'Security Training', category: 'Firearm Competency', badge: 'Combo', duration: 'Bus + Priv + Legal', price: 6500, name: 'Combo: Three (3) Firearms (Business + Private + Legal)', desc: 'Full combo for three firearms across business, private, and legal.' },
+            { id: 'fa-cb4', division: 'Security Training', category: 'Firearm Competency', badge: 'Combo', duration: 'Bus + Priv + Legal', price: 8000, name: 'Combo: Four (4) Firearms (Business + Private + Legal)', desc: 'Full combo for four firearms across business, private, and legal.' },
 
-            // Firearm Business Purpose / Security
-            { id: 'fa-b1u', category: 'Firearm: Business / Security', tag: 'Business', duration: 'Unit Std Only', price: 1500, name: 'One (1) Firearm (Business Purpose Unit Standard Only)', desc: 'Business purpose unit standard training for one firearm.' },
-            { id: 'fa-b1all', category: 'Firearm: Business / Security', tag: 'Business', duration: 'Bus + Priv + Legal', price: 2900, name: 'One (1) Firearm (Business + Private + Legal)', desc: 'Full business, private, and legal package for one firearm.' },
-            { id: 'fa-b2u', category: 'Firearm: Business / Security', tag: 'Business', duration: 'Unit Std Only', price: 2900, name: 'Two (2) Firearms (Business Purpose Unit Standards Only)', desc: 'Business purpose unit standards for two firearms.' },
-            { id: 'fa-b3u', category: 'Firearm: Business / Security', tag: 'Business', duration: 'Unit Std Only', price: 3800, name: 'Three (3) Firearms (Business Purpose Unit Standards Only)', desc: 'Business purpose unit standards for three firearms.' },
-            { id: 'fa-cb2', category: 'Firearm: Business / Security', tag: 'Combo', duration: 'Bus + Priv + Legal', price: 4600, name: 'Combo: Two (2) Firearms (Business + Private + Legal)', desc: 'Full combo for two firearms across business, private, and legal.' },
-            { id: 'fa-cb3', category: 'Firearm: Business / Security', tag: 'Combo', duration: 'Bus + Priv + Legal', price: 6500, name: 'Combo: Three (3) Firearms (Business + Private + Legal)', desc: 'Full combo for three firearms across business, private, and legal.' },
-            { id: 'fa-cb4', category: 'Firearm: Business / Security', tag: 'Combo', duration: 'Bus + Priv + Legal', price: 8000, name: 'Combo: Four (4) Firearms (Business + Private + Legal)', desc: 'Full combo for four firearms across business, private, and legal.' },
-
-            // HQ Guns, Ammo & Range
-            { id: 'hq-guns-ammo', category: 'Guns, Ammo & Range (HQ Only)', tag: 'HQ Only', duration: 'HQ Booking', price: 0, quoteOnly: true, name: 'Guns & Ammunition Inquiry / Booking', desc: 'Handguns, rifles, shotguns, and holistic bullets/ammunition available at HQ only (guns@masutha.co.za / 083 746 5299).' },
-            { id: 'hq-range', category: 'Guns, Ammo & Range (HQ Only)', tag: 'HQ Only', duration: 'Range Session', price: 0, quoteOnly: true, name: 'Shooting Range Session Booking', desc: 'Book shooting range access and evaluation at our Roodepoort headquarters.' }
+            // Gunshop & Shooting Range
+            { id: 'fa-ro', division: 'Gunshop & Range', category: 'Gunshop & Shooting Range', badge: 'Range', badgeType: 'tactical', duration: 'Range Officer', price: 2700, name: 'Range Officer', desc: 'Shooting range safety and range officer training.' },
+            { id: 'hq-gunshop', division: 'Gunshop & Range', category: 'Gunshop & Shooting Range', badge: 'HQ Only', badgeType: 'red', duration: '21 Dodge St HQ', price: 0, quoteOnly: true, name: 'Firearms, Ammunition & Tactical Gear Inquiry', desc: 'Licensed firearms, ammunition, and tactical gear available at HQ (21 Dodge Street, Aureus, Randfontein).' },
+            { id: 'hq-range-lane', division: 'Gunshop & Range', category: 'Gunshop & Shooting Range', badge: 'HQ Only', badgeType: 'tactical', duration: 'Lane Booking', price: 0, quoteOnly: true, name: 'Shooting Range Lane & Proficiency Booking', desc: 'Book range lanes, proficiency shoots, and safety briefings at Aureus HQ.' }
         ];
 
-        const CATEGORIES = ['All', ...new Set(ITEMS.map(item => item.category))];
+        const CATEGORIES = ['All', ...new Set(CATALOG.map(c => c.category))];
+        let activeDivision = 'All';
         let activeCategory = 'All';
-        let searchQuery = '';
+        let searchTerm = '';
         const cart = [];
 
-        const tabsEl = document.getElementById('categoryTabs');
-        const containerEl = document.getElementById('catalogContainer');
+        const pillsEl = document.getElementById('categoryPills');
+        const sectionsEl = document.getElementById('catalogSections');
         const searchEl = document.getElementById('searchInput');
-        const resultCountEl = document.getElementById('resultCount');
-        const noticeEl = document.getElementById('complianceNotice');
+        const counterEl = document.getElementById('itemCounter');
+        const complianceEl = document.getElementById('complianceBanner');
 
-        const formatZAR = (amount) => `R ${amount.toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        const fmtZAR = (val) => `R ${val.toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
-        function renderTabs() {
-            tabsEl.innerHTML = CATEGORIES.map(cat => `
-                <button type="button" class="tab-btn ${cat === activeCategory ? 'active' : ''}" data-cat="${cat}">
-                    ${cat}
-                </button>
+        document.querySelectorAll('.div-card').forEach(card => {
+            card.addEventListener('click', () => {
+                document.querySelectorAll('.div-card').forEach(c => c.classList.remove('active'));
+                card.classList.add('active');
+                activeDivision = card.dataset.div;
+                activeCategory = 'All';
+                renderPills();
+                renderCatalog();
+            });
+        });
+
+        function renderPills() {
+            pillsEl.innerHTML = CATEGORIES.map(cat => `
+                <button type="button" class="pill-btn ${cat === activeCategory ? 'active' : ''}" data-cat="${cat}">${cat}</button>
             `).join('');
 
-            tabsEl.querySelectorAll('.tab-btn').forEach(btn => {
+            pillsEl.querySelectorAll('.pill-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     activeCategory = btn.dataset.cat;
-                    renderTabs();
+                    renderPills();
                     renderCatalog();
                 });
             });
         }
 
         function renderCatalog() {
-            const q = searchQuery.trim().toLowerCase();
-            const filtered = ITEMS.filter(item => {
+            const q = searchTerm.trim().toLowerCase();
+            const list = CATALOG.filter(item => {
+                const matchDiv = activeDivision === 'All' || item.division === activeDivision;
                 const matchCat = activeCategory === 'All' || item.category === activeCategory;
                 const matchSearch = !q ||
                     item.name.toLowerCase().includes(q) ||
                     item.desc.toLowerCase().includes(q) ||
                     item.category.toLowerCase().includes(q);
-                return matchCat && matchSearch;
+                return matchDiv && matchCat && matchSearch;
             });
 
-            resultCountEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'item' : 'items'}`;
-            noticeEl.classList.toggle(
-                'visible',
-                activeCategory.includes('Firearm') || activeCategory.includes('Guns') || q.includes('gun') || q.includes('firearm') || q.includes('range')
+            counterEl.textContent = `${list.length} ${list.length === 1 ? 'item' : 'items'}`;
+            complianceEl.classList.toggle(
+                'show',
+                activeDivision === 'Gunshop & Range' ||
+                activeCategory.includes('Firearm') ||
+                activeCategory.includes('Gunshop') ||
+                q.includes('gun') || q.includes('firearm') || q.includes('range') || q.includes('ammo')
             );
 
-            if (filtered.length === 0) {
-                containerEl.innerHTML = `<div class="card"><p style="margin:0;">No courses or items match your search.</p></div>`;
+            if (!list.length) {
+                sectionsEl.innerHTML = `<div class="product-card"><p style="margin:0;">No items match your current filter or search.</p></div>`;
                 return;
             }
 
-            const grouped = filtered.reduce((acc, item) => {
+            const grouped = list.reduce((acc, item) => {
                 acc[item.category] = acc[item.category] || [];
                 acc[item.category].push(item);
                 return acc;
             }, {});
 
-            containerEl.innerHTML = Object.entries(grouped).map(([catName, items]) => `
-                <section class="category-block">
-                    <div class="category-header">
-                        <h2>${catName}</h2>
-                        <span class="mono">${items.length} options</span>
+            sectionsEl.innerHTML = Object.entries(grouped).map(([cat, items]) => `
+                <section class="category-section">
+                    <div class="category-title">
+                        <h2>${cat}</h2>
+                        <span class="mono" style="font-size:0.84rem; color:var(--text-muted);">${items.length} options</span>
                     </div>
-                    <div class="grid">
-                        ${items.map(item => `
-                            <article class="card">
-                                <div>
-                                    <div class="card-meta">
-                                        <span class="badge ${item.quoteOnly ? 'badge-red' : ''}">${item.tag}</span>
-                                        <span class="duration mono">${item.duration}</span>
-                                    </div>
-                                    <h3>${item.name}</h3>
-                                    <p>${item.desc}</p>
-                                </div>
-                                <div class="card-footer">
+                    <div class="catalog-grid">
+                        ${items.map(item => {
+                            const badgeCls = item.badgeType === 'ems' ? 'badge-ems' :
+                                             item.badgeType === 'tactical' ? 'badge-tactical' :
+                                             item.badgeType === 'red' ? 'badge-red' : '';
+                            return `
+                                <article class="product-card">
                                     <div>
-                                        ${item.quoteOnly
-                                            ? `<span class="price mono" style="font-size:0.95rem; color:var(--crimson);">HQ / QUOTE</span><span class="price-note">083 746 5299</span>`
-                                            : `<span class="price mono">${formatZAR(item.price)}</span>`
-                                        }
+                                        <div class="card-top">
+                                            <span class="badge ${badgeCls}">${item.badge}</span>
+                                            <span class="mono" style="font-size:0.78rem; color:var(--text-muted);">${item.duration}</span>
+                                        </div>
+                                        <h3>${item.name}</h3>
+                                        <p>${item.desc}</p>
                                     </div>
-                                    <button type="button" class="btn ${item.quoteOnly ? 'btn-dark' : 'btn-primary'}" onclick="addToCart('${item.id}')">
-                                        ${item.quoteOnly ? 'Add Inquiry' : 'Enroll / Add'}
-                                    </button>
-                                </div>
-                            </article>
-                        `).join('')}
+                                    <div class="card-bottom">
+                                        <div>
+                                            ${item.quoteOnly
+                                                ? `<span class="price-val mono" style="font-size:0.95rem; color:var(--mtss-red);">HQ / QUOTE</span>`
+                                                : `<span class="price-val mono">${fmtZAR(item.price)}</span>`
+                                            }
+                                        </div>
+                                        <button type="button" class="btn ${item.quoteOnly ? 'btn-dark' : 'btn-primary'}" onclick="addItem('${item.id}')">
+                                            ${item.quoteOnly ? 'Inquire' : 'Add to Cart'}
+                                        </button>
+                                    </div>
+                                </article>
+                            `;
+                        }).join('')}
                     </div>
                 </section>
             `).join('');
         }
 
-        window.addToCart = function(id) {
-            const item = ITEMS.find(i => i.id === id);
+        window.addItem = function(id) {
+            const item = CATALOG.find(c => c.id === id);
             if (!item) return;
-            const existing = cart.find(c => c.id === id);
-            if (existing) {
-                existing.qty += 1;
-            } else {
-                cart.push({ ...item, qty: 1 });
-            }
-            updateCartUI();
-            openDrawer();
+            const found = cart.find(c => c.id === id);
+            if (found) found.qty += 1;
+            else cart.push({ ...item, qty: 1 });
+            syncCart();
+            openCart();
         };
 
-        window.changeQty = function(id, delta) {
+        window.stepQty = function(id, delta) {
             const idx = cart.findIndex(c => c.id === id);
             if (idx === -1) return;
             cart[idx].qty += delta;
             if (cart[idx].qty <= 0) cart.splice(idx, 1);
-            updateCartUI();
+            syncCart();
         };
 
-        function updateCartUI() {
-            const totalCount = cart.reduce((sum, i) => sum + i.qty, 0);
-            const totalAmount = cart.reduce((sum, i) => sum + (i.quoteOnly ? 0 : i.price * i.qty), 0);
+        function syncCart() {
+            const count = cart.reduce((s, i) => s + i.qty, 0);
+            const total = cart.reduce((s, i) => s + (i.quoteOnly ? 0 : i.price * i.qty), 0);
+            document.getElementById('cartCount').textContent = count;
+            document.getElementById('cartTotal').textContent = fmtZAR(total);
 
-            document.getElementById('cartCount').textContent = totalCount;
-            document.getElementById('cartTotal').textContent = formatZAR(totalAmount);
-
-            const cartItemsEl = document.getElementById('cartItems');
-            if (cart.length === 0) {
-                cartItemsEl.innerHTML = `<p style="color:var(--muted); font-size:0.9rem;">Your cart is empty. Select a course, combo, or HQ inquiry to begin.</p>`;
+            const listEl = document.getElementById('cartList');
+            if (!cart.length) {
+                listEl.innerHTML = `<p style="font-size:0.9rem; color:var(--text-muted);">No items selected yet.</p>`;
                 return;
             }
 
-            cartItemsEl.innerHTML = cart.map(item => `
-                <div class="cart-item">
+            listEl.innerHTML = cart.map(item => `
+                <div class="cart-row">
                     <div>
-                        <div class="cart-item-title">${item.name}</div>
-                        <div class="cart-item-sub mono">
-                            ${item.quoteOnly ? 'HQ Booking / Quote' : `${formatZAR(item.price)} each`}
+                        <div style="font-weight:600; font-size:0.9rem;">${item.name}</div>
+                        <div class="mono" style="font-size:0.78rem; color:var(--text-muted);">
+                            ${item.quoteOnly ? 'HQ / Quote' : `${fmtZAR(item.price)} each`}
                         </div>
                     </div>
-                    <div class="qty-controls">
-                        <button type="button" class="qty-btn" onclick="changeQty('${item.id}', -1)">-</button>
-                        <span class="mono" style="min-width:20px; text-align:center;">${item.qty}</span>
-                        <button type="button" class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
+                    <div class="qty-box">
+                        <button type="button" class="qty-btn" onclick="stepQty('${item.id}', -1)">-</button>
+                        <span class="mono" style="min-width:18px; text-align:center;">${item.qty}</span>
+                        <button type="button" class="qty-btn" onclick="stepQty('${item.id}', 1)">+</button>
                     </div>
                 </div>
             `).join('');
         }
 
-        const drawer = document.getElementById('cartDrawer');
-        const openDrawer = () => drawer.classList.add('open');
-        const closeDrawer = () => drawer.classList.remove('open');
+        const drawerEl = document.getElementById('cartDrawer');
+        const openCart = () => drawerEl.classList.add('open');
+        const closeCart = () => drawerEl.classList.remove('open');
 
-        document.getElementById('openCartBtn').addEventListener('click', openDrawer);
-        document.getElementById('closeCartBtn').addEventListener('click', closeDrawer);
-        drawer.addEventListener('click', (e) => { if (e.target === drawer) closeDrawer(); });
+        document.getElementById('openCartBtn').addEventListener('click', openCart);
+        document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+        drawerEl.addEventListener('click', (e) => { if (e.target === drawerEl) closeCart(); });
 
-        const modal = document.getElementById('summaryModal');
-        document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.remove('open'));
-        modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+        const summaryModal = document.getElementById('summaryModal');
+        document.getElementById('closeSummaryBtn').addEventListener('click', () => summaryModal.classList.remove('open'));
+        summaryModal.addEventListener('click', (e) => { if (e.target === summaryModal) summaryModal.classList.remove('open'); });
 
-        document.getElementById('generateSummaryBtn').addEventListener('click', () => {
-            if (cart.length === 0) {
-                alert('Please add at least one course or booking item first.');
+        document.getElementById('checkoutBtn').addEventListener('click', () => {
+            if (!cart.length) {
+                alert('Add at least one course, service, or inquiry first.');
                 return;
             }
-            const name = document.getElementById('studentName').value.trim();
-            const idNum = document.getElementById('idNumber').value.trim();
-            const phone = document.getElementById('phoneInput').value.trim();
-            const email = document.getElementById('emailInput').value.trim();
-            const payment = document.getElementById('paymentMethod').value;
-            const notes = document.getElementById('notesInput').value.trim();
+            const name = document.getElementById('custName').value.trim();
+            const idNo = document.getElementById('custId').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const pay = document.getElementById('custPayment').value;
+            const notes = document.getElementById('custNotes').value.trim();
 
-            if (!name || !idNum || !phone) {
-                alert('Please fill in Full Name, ID/Passport Number, and Phone Number.');
+            if (!name || !idNo || !phone) {
+                alert('Please enter your Full Name, SA ID/Passport Number, and Phone/WhatsApp number.');
                 return;
             }
 
-            const lines = cart.map(i => `- ${i.name} (x${i.qty}): ${i.quoteOnly ? 'HQ/Quote' : formatZAR(i.price * i.qty)}`);
-            const total = cart.reduce((sum, i) => sum + (i.quoteOnly ? 0 : i.price * i.qty), 0);
+            const lines = cart.map(i => `- ${i.name} (x${i.qty}): ${i.quoteOnly ? 'HQ/Quote' : fmtZAR(i.price * i.qty)}`);
+            const total = cart.reduce((s, i) => s + (i.quoteOnly ? 0 : i.price * i.qty), 0);
 
-            const summaryText = [
-                'MTSS — ENROLLMENT & BOOKING REQUEST',
-                'HQ: Shop No. 05 City Centre Bldg, 08 Luttig St, Roodepoort',
-                '----------------------------------------',
+            const text = [
+                'MTSS SERVICES (PTY) LTD — BOOKING REQUEST',
+                'HQ: 21 Dodge Street, Aureus, Randfontein, 1759',
+                '------------------------------------------',
                 `Name: ${name}`,
-                `ID/Passport: ${idNum}`,
+                `ID/Passport: ${idNo}`,
                 `Phone: ${phone}`,
-                email ? `Email: ${email}` : null,
-                `Payment Pref: ${payment}`,
-                '----------------------------------------',
-                'Selected Items:',
+                `Payment Pref: ${pay}`,
+                '------------------------------------------',
                 ...lines,
-                '----------------------------------------',
-                `Course/Package Subtotal: ${formatZAR(total)}`,
+                '------------------------------------------',
+                `Subtotal: ${fmtZAR(total)}`,
                 notes ? `Notes: ${notes}` : null
             ].filter(Boolean).join('\n');
 
-            document.getElementById('summaryContent').textContent = summaryText;
+            document.getElementById('summaryText').textContent = text;
+            const hasGunRange = cart.some(i => i.division === 'Gunshop & Range');
+            const waNumber = hasGunRange ? '27837465299' : '27110507244';
+            const emailTo = hasGunRange ? 'guns@masutha.co.za' : 'info@masutha.co.za';
 
-            const hasHqItems = cart.some(i => i.quoteOnly);
-            const targetPhone = hasHqItems ? '27837465299' : '27110507244';
-            const targetEmail = hasHqItems ? 'guns@masutha.co.za' : 'info@masutha.co.za';
+            document.getElementById('waLink').href = `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
+            document.getElementById('mailLink').href = `mailto:${emailTo}?subject=${encodeURIComponent(`MTSS Request - ${name}`)}&body=${encodeURIComponent(text)}`;
 
-            document.getElementById('whatsappOrderLink').href = `https://wa.me/${targetPhone}?text=${encodeURIComponent(summaryText)}`;
-            document.getElementById('emailOrderLink').href = `mailto:${targetEmail}?subject=${encodeURIComponent(`MTSS Enrollment Request - ${name}`)}&body=${encodeURIComponent(summaryText)}`;
-
-            closeDrawer();
-            modal.classList.add('open');
+            closeCart();
+            summaryModal.classList.add('open');
         });
 
         searchEl.addEventListener('input', (e) => {
-            searchQuery = e.target.value;
+            searchTerm = e.target.value;
             renderCatalog();
         });
 
-        renderTabs();
+        renderPills();
         renderCatalog();
-        updateCartUI();
+        syncCart();
     </script>
 </body>
 </html>
-
