@@ -1,1 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MTSS | Masutha Training & Security Services — Online Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --crimson: #C8102E;
+            --crimson-dark: #9E0B23;
+            --black: #111111;
+            --charcoal: #1E242B;
+            --surface: #FFFFFF;
+            --surface-alt: #F4F5F7;
+            --border: #DCE1E7;
+            --text: #14181F;
+            --muted: #5C6672;
+            --radius: 6px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--surface-alt);
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Barlow Condensed', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Top Utility Bar */
+        .topbar {
+            background: var(--black);
+            color: #D6DCE2;
+            font-size: 0.8rem;
+            padding: 8px 20px;
+            border-bottom: 1px solid #262C34;
+        }
+
+        .topbar-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .topbar a {
+            color: #FFFFFF;
+            text-decoration: none;
+        }
+
+        .topbar a:hover {
+            color: #FF6B81;
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: var(--charcoal);
+            color: #FFFFFF;
+            border-bottom: 3px solid var(--crimson);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+        }
+
+        .header-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .logo-lockup {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #FFFFFF;
+        }
+
+        .logo-text strong {
+            display: block;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.45rem;
+            line-height: 1;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .logo-text span {
+            display: block;
+            font-size: 0.72rem;
+            color: #C5CDD6;
+            letter-spacing: 0.02em;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: var(--radius);
+            border: 1px solid transparent;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.15s ease;
+        }
+
+        .btn-primary {
+            background: var(--crimson);
+            color: #FFFFFF;
+        }
+
+        .btn-primary:hover {
+            background: var(--crimson-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #FFFFFF;
+            border-color: rgba(255,255,255,0.28);
+        }
+
+        .btn-outline:hover {
+            border-color: #FFFFFF;
+            background: rgba(255,255,255,0.08);
+        }
+
+        .btn-dark {
+            background: var(--charcoal);
+            color: #FFFFFF;
+        }
+
+        .btn-dark:hover {
+            background: var(--black);
+        }
+
+        .cart-badge {
+            background: #FFFFFF;
+            color: var(--crimson);
+            padding: 1px 7px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #111111 0%, #1E242B 60%, #3A0812 100%);
+            color: #FFFFFF;
+            padding: 52px 20px;
+            border-bottom: 1px solid #2D3540;
+        }
+
+        .hero-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .kicker {
+            display: inline-block;
+            background: rgba(200, 16, 46, 0.2);
+            border: 1px solid rgba(255, 107, 129, 0.4);
+            color: #FF8FA0;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.78rem;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.3rem, 4.5vw, 3.6rem);
+            line-height: 0.98;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 span {
+            color: #FF3B5C;
+        }
+
+        .hero p {
+            color: #D2D9E0;
+            max-width: 620px;
+            margin-bottom: 22px;
+            font-size: 1rem;
+        }
+
+        .hero-ctas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .accreditations {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .acc-pill {
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.16);
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .hq-card {
+            background: rgba(17, 17, 17, 0.85);
+            border: 1px solid #323B46;
+            border-left: 4px solid var(--crimson);
+            border-radius: var(--radius);
+            padding: 22px;
+        }
+
+        .hq-card h2 {
+            font-size: 1.45rem;
+            margin-bottom: 10px;
+            color: #FFFFFF;
+        }
+
+        .hq-row {
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: #D2D9E0;
+        }
+
+        .hq-row strong {
+            display: block;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #9AA6B2;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 32px 20px 64px;
+        }
+
+        /* Filter & Search Bar */
+        .store-controls {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px;
+            margin-bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .controls-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 240px;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 0.95rem;
+            font-family: inherit;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--crimson);
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tab-btn {
+            padding: 8px 14px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text);
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            background: var(--crimson);
+            color: #FFFFFF;
+            border-color: var(--crimson);
+        }
+
+        /* Notice Banner */
+        .notice-banner {
+            background: #FFF5F6;
+            border: 1px solid #F5C2C9;
+            border-left: 4px solid var(--crimson);
+            color: #5C0B19;
+            padding: 14px 18px;
+            border-radius: var(--radius);
+            margin-bottom: 24px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .notice-banner.visible {
+            display: block;
+        }
+
+        /* Section Headings */
+        .category-block {
+            margin-bottom: 36px;
+        }
+
+        .category-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+        }
+
+        .category-header h2 {
+            font-size: 1.75rem;
+            color: var(--charcoal);
+        }
+
+        .category-header span {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        /* Grid & Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(17, 17, 17, 0.08);
+            border-color: #B9C2CC;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .badge {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background: #ECEFF3;
+            color: var(--charcoal);
+        }
+
+        .badge-red {
+            background: #FDE8EC;
+            color: var(--crimson);
+        }
+
+        .duration {
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+
+        .card p {
+            font-size: 0.88rem;
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding-top: 12px;
+            border-top: 1px solid #EEF1F4;
+        }
+
+        .price {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--charcoal);
+        }
+
+        .price-note {
+            font-size: 0.75rem;
+            color: var(--muted);
+            display: block;
+        }
+
+        /* Cart Drawer */
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 60;
+            display: none;
+            justify-content: flex-end;
+        }
+
+        .drawer-backdrop.open {
+            display: flex;
+        }
+
+        .drawer {
+            width: 100%;
+            max-width: 440px;
+            background: var(--surface);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -8px 0 28px rgba(0,0,0,0.25);
+        }
+
+        .drawer-header {
+            background: var(--charcoal);
+            color: #FFFFFF;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: #FFFFFF;
+            font-size: 1.5rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .drawer-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 18px 20px;
+        }
+
+        .cart-item {
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 12px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cart-item-title {
+            font-weight: 600;
+            font-size: 0.92rem;
+        }
+
+        .cart-item-sub {
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .qty-btn {
+            width: 26px;
+            height: 26px;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            border-radius: 4px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-top: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--charcoal);
+            margin-bottom: 4px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 9px 11px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        .drawer-footer {
+            border-top: 1px solid var(--border);
+            padding: 16px 20px;
+            background: var(--surface-alt);
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 12px;
+        }
+
+        .total-row strong {
+            font-size: 1.25rem;
+        }
+
+        /* Modal for Summary */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: 80;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--surface);
+            border-radius: var(--radius);
+            max-width: 560px;
+            width: 100%;
+            padding: 24px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .summary-box {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px;
+            margin: 14px 0;
+            font-size: 0.88rem;
+            white-space: pre-line;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            color: #C5CDD6;
+            padding: 36px 20px;
+            border-top: 3px solid var(--crimson);
+        }
+
+        .footer-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            font-size: 0.88rem;
+        }
+
+        footer h3 {
+            color: #FFFFFF;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        footer a {
+            color: #FFFFFF;
+            text-decoration: none;
+        }
+
+        @media (max-width: 860px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media print {
+            header, .topbar, .hero, .store-controls, .container, footer, .drawer-backdrop {
+                display: none !important;
+            }
+            .modal-backdrop {
+                position: static;
+                background: none;
+                display: block !important;
+            }
+            .modal {
+                box-shadow: none;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <div class="topbar-inner">
+            <span>HQ: <strong>Shop No. 05 City Centre Building, 08 Luttig Street, Roodepoort, 1724</strong></span>
+            <div class="mono">
+                Office: <a href="tel:0110507244">011 050 7244</a> &nbsp;|&nbsp;
+                Guns &amp; Range: <a href="tel:0837465299">083 746 5299</a> &nbsp;|&nbsp;
+                <a href="mailto:info@masutha.co.za">info@masutha.co.za</a>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <div class="header-inner">
+            <a href="#" class="logo-lockup">
+                <svg width="46" height="46" viewBox="0 0 64 64" aria-label="MTSS Logo">
+                    <circle cx="32" cy="32" r="29" fill="#111111" stroke="#C8102E" stroke-width="3" />
+                    <ellipse cx="32" cy="34" rx="18" ry="10" fill="none" stroke="#FFFFFF" stroke-width="2.5" />
+                    <circle cx="32" cy="34" r="5" fill="#C8102E" />
+                    <line x1="32" y1="20" x2="32" y2="48" stroke="#FFFFFF" stroke-width="1.4" />
+                    <line x1="12" y1="34" x2="52" y2="34" stroke="#FFFFFF" stroke-width="1.4" />
+                    <text x="32" y="18" text-anchor="middle" fill="#FF3B5C" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="14">MTSS</text>
+                </svg>
+                <div class="logo-text">
+                    <strong>MTSS</strong>
+                    <span>Masutha Training &amp; Security Services</span>
+                </div>
+            </a>
+
+            <div class="header-actions">
+                <a href="#hq-booking" class="btn btn-outline">Guns &amp; Range HQ</a>
+                <button id="openCartBtn" class="btn btn-primary" type="button">
+                    Enrollment Cart <span id="cartCount" class="cart-badge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <div>
+                <div class="kicker mono">IRON SHARPENS IRON • ACCREDITED TRAINING &amp; COMPETENCY</div>
+                <h1>YOUR 1ST STOP <span>SECURITY TRAINING</span>, SOLUTIONS &amp; COMPETENCY</h1>
+                <p>
+                    Enroll online for PSIRA security grades, SASSETA accredited courses, MICTSETA end-user computing,
+                    and firearm competency training—or schedule a firearms, ammunition, and shooting range visit at our Roodepoort HQ.
+                </p>
+                <div class="hero-ctas">
+                    <a href="#catalog" class="btn btn-primary">Browse Courses &amp; Packages</a>
+                    <a href="#hq-booking" class="btn btn-outline">Book Guns &amp; Range at HQ</a>
+                </div>
+                <div class="accreditations">
+                    <span class="acc-pill">PSIRA Training &amp; Registration</span>
+                    <span class="acc-pill">SASSETA Accredited</span>
+                    <span class="acc-pill">MICTSETA Accredited</span>
+                    <span class="acc-pill">Firearm Competency &amp; Range</span>
+                </div>
+            </div>
+
+            <aside id="hq-booking" class="hq-card">
+                <h2>Roodepoort Headquarters &amp; Range</h2>
+                <div class="hq-row">
+                    <strong>Physical Address</strong>
+                    Shop No. 05 City Centre Building, 08 Luttig Street, Roodepoort, 1724
+                </div>
+                <div class="hq-row">
+                    <strong>Office &amp; Training Desk</strong>
+                    <span class="mono">011 050 7244</span> &bull; <a href="mailto:info@masutha.co.za" style="color:#FF8FA0;">info@masutha.co.za</a>
+                </div>
+                <div class="hq-row">
+                    <strong>Guns, Ammunition &amp; Complaints</strong>
+                    <span class="mono">083 746 5299</span> / <span class="mono">083 508 1379</span> &bull; <a href="mailto:guns@masutha.co.za" style="color:#FF8FA0;">guns@masutha.co.za</a>
+                </div>
+                <p style="font-size:0.8rem; color:#B5C0CC; margin-top:12px;">
+                    Firearms and ammunition are available exclusively at our Roodepoort HQ subject to legal and competency requirements.
+                </p>
+            </aside>
+        </div>
+    </section>
+
+    <main id="catalog" class="container">
+        <div class="store-controls">
+            <div class="controls-top">
+                <input id="searchInput" class="search-input" type="search" placeholder="Search courses, PSIRA grades, SASSETA, firearm combos, or range..." />
+                <span id="resultCount" class="mono" style="font-size:0.82rem; color:var(--muted);"></span>
+            </div>
+            <div id="categoryTabs" class="tabs"></div>
+        </div>
+
+        <div id="complianceNotice" class="notice-banner">
+            <strong>Compliance Notice:</strong> Firearm competency courses require valid South African identification. Firearms, ammunition, and shooting range sessions are handled directly at <strong>Shop No. 05 City Centre Building, 08 Luttig Street, Roodepoort</strong> via <span class="mono">guns@masutha.co.za</span> or <span class="mono">083 746 5299</span>.
+        </div>
+
+        <div id="catalogContainer"></div>
+    </main>
+
+    <!-- Slide-Over Cart Drawer -->
+    <div id="cartDrawer" class="drawer-backdrop" role="dialog" aria-modal="true" aria-label="Enrollment Cart">
+        <div class="drawer">
+            <div class="drawer-header">
+                <h2 style="font-size:1.4rem;">Enrollment &amp; Booking Cart</h2>
+                <button id="closeCartBtn" class="close-btn" type="button" aria-label="Close cart">&times;</button>
+            </div>
+            <div class="drawer-body">
+                <div id="cartItems"></div>
+
+                <form id="checkoutForm">
+                    <div class="form-group">
+                        <label for="studentName">Full Name *</label>
+                        <input id="studentName" type="text" required placeholder="e.g. Thabo Masutha" />
+                    </div>
+                    <div class="form-group">
+                        <label for="idNumber">SA ID / Passport Number *</label>
+                        <input id="idNumber" type="text" required placeholder="For training & competency registration" />
+                    </div>
+                    <div class="form-group">
+                        <label for="phoneInput">Phone / WhatsApp Number *</label>
+                        <input id="phoneInput" type="tel" required placeholder="e.g. 082 000 0000" />
+                    </div>
+                    <div class="form-group">
+                        <label for="emailInput">Email Address</label>
+                        <input id="emailInput" type="email" placeholder="student@example.com" />
+                    </div>
+                    <div class="form-group">
+                        <label for="paymentMethod">Payment / Booking Preference</label>
+                        <select id="paymentMethod">
+                            <option value="EFT / Bank Transfer">EFT / Bank Transfer</option>
+                            <option value="Pay at Roodepoort HQ">Pay at Roodepoort HQ</option>
+                            <option value="Request Pro-Forma Invoice">Request Pro-Forma Invoice</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="notesInput">Preferred Start Date / Firearm or Range Notes</label>
+                        <textarea id="notesInput" rows="2" placeholder="Optional notes..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="drawer-footer">
+                <div class="total-row">
+                    <span>Estimated Total</span>
+                    <strong id="cartTotal" class="mono">R 0.00</strong>
+                </div>
+                <button id="generateSummaryBtn" class="btn btn-primary" style="width:100%;" type="button">
+                    Generate Enrollment Summary
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Summary Modal -->
+    <div id="summaryModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Enrollment Summary">
+        <div class="modal">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h2 style="font-size:1.5rem;">MTSS Enrollment &amp; Booking Summary</h2>
+                <button id="closeModalBtn" class="close-btn" style="color:var(--text);" type="button">&times;</button>
+            </div>
+            <div id="summaryContent" class="summary-box mono"></div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                <a id="whatsappOrderLink" class="btn btn-primary" target="_blank" rel="noopener">Send via WhatsApp</a>
+                <a id="emailOrderLink" class="btn btn-dark">Send via Email</a>
+                <button onclick="window.print()" class="btn btn-outline" style="color:var(--text); border-color:var(--border);" type="button">Print / Save PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-inner">
+            <div>
+                <h3>MTSS</h3>
+                <p>Masutha Training &amp; Security Services — Your 1st Stop Security Training, Solutions and Competency.</p>
+                <p class="mono" style="margin-top:8px; font-size:0.8rem;">"Iron Sharpens Iron"</p>
+            </div>
+            <div>
+                <h3>Headquarters</h3>
+                <p>Shop No. 05 City Centre Building<br />08 Luttig Street, Roodepoort, 1724</p>
+            </div>
+            <div>
+                <h3>Contact &amp; Firearms Desk</h3>
+                <p class="mono">
+                    Office: 011 050 7244<br />
+                    Guns &amp; Complaints: 083 746 5299<br />
+                    Direct: 083 508 1379<br />
+                    Email: info@masutha.co.za<br />
+                    Guns: guns@masutha.co.za
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const ITEMS = [
+            // PSIRA
+            { id: 'psira-edc', category: 'PSIRA Courses', tag: 'PSIRA', duration: '3 Weeks', price: 1600, name: 'Grade E D C', desc: 'Foundational security officer grades E, D, and C training package.' },
+            { id: 'psira-reg', category: 'PSIRA Courses', tag: 'PSIRA', duration: '6 Weeks', price: 450, name: 'PSIRA Registration', desc: 'Registration support and processing with PSIRA.' },
+            { id: 'psira-e', category: 'PSIRA Courses', tag: 'PSIRA', duration: '1 Week', price: 600, name: 'Grade E', desc: 'Entry-level security guarding course.' },
+            { id: 'psira-d', category: 'PSIRA Courses', tag: 'PSIRA', duration: '1 Week', price: 600, name: 'Grade D', desc: 'Access control and patrol security grading.' },
+            { id: 'psira-c', category: 'PSIRA Courses', tag: 'PSIRA', duration: '1 Week', price: 650, name: 'Grade C', desc: 'Intermediate security operations and guarding grade.' },
+            { id: 'psira-b', category: 'PSIRA Courses', tag: 'PSIRA', duration: '1 Week', price: 1000, name: 'Grade B', desc: 'Senior security officer and supervisory training.' },
+            { id: 'psira-a', category: 'PSIRA Courses', tag: 'PSIRA', duration: '1 Week', price: 1000, name: 'Grade A', desc: 'Management and advanced security leadership grading.' },
+            { id: 'psira-renew', category: 'PSIRA Courses', tag: 'PSIRA', duration: 'Service', price: 200, name: 'PSIRA Collection / Renewal', desc: 'Assistance with PSIRA certificate collection or renewal.' },
+
+            // SASSETA
+            { id: 'sass-nkp', category: 'SASSETA Courses', tag: 'SASSETA', duration: '3 Weeks', price: 3500, name: 'National Keypoint', desc: 'Accredited National Key Point protection training.' },
+            { id: 'sass-fire', category: 'SASSETA Courses', tag: 'SASSETA', duration: '2 Days', price: 1000, name: 'Basic Fire Fighting', desc: 'Practical and theoretical workplace fire prevention and response.' },
+            { id: 'sass-fa', category: 'SASSETA Courses', tag: 'SASSETA', duration: '2 Days', price: 1000, name: 'Basic First Aid', desc: 'Essential emergency medical response and first aid.' },
+            { id: 'sass-gsp', category: 'SASSETA Courses', tag: 'SASSETA', duration: '1 Year', price: 12000, name: 'General Security Practice', desc: 'Comprehensive 1-year security practice qualification.' },
+            { id: 'sass-fet', category: 'SASSETA Courses', tag: 'SASSETA', duration: '1 Year', price: 12000, name: 'FET Security Practice', desc: 'Further education and training qualification in security practice.' },
+            { id: 'sass-hiv', category: 'SASSETA Courses', tag: 'SASSETA', duration: 'Short Course', price: 1500, name: 'Knowledge of HIV & AIDS', desc: 'Workplace awareness and health education module.' },
+            { id: 'sass-vip', category: 'SASSETA Courses', tag: 'SASSETA', duration: 'Specialized', price: 18000, name: 'Close Body Protection / VIP', desc: 'Close protection and executive security operations.' },
+            { id: 'sass-ctrl', category: 'SASSETA Courses', tag: 'SASSETA', duration: 'Operations', price: 2000, name: 'Control Room', desc: 'Monitoring, dispatch, and security control room operations.' },
+            { id: 'sass-ohs', category: 'SASSETA Courses', tag: 'SASSETA', duration: 'Compliance', price: 1000, name: 'Occupational Health & Safety', desc: 'Workplace OHS compliance and hazard management.' },
+
+            // MICTSETA
+            { id: 'mict-office', category: 'MICTSETA Courses', tag: 'MICTSETA', duration: '1 Year', price: 14950, name: 'NC: End User Computing (MS Office Level 3)', desc: '1-year accredited computer literacy and MS Office qualification.' },
+
+            // Firearm Basic (Private Use)
+            { id: 'fa-law', category: 'Firearm: Basic (Private)', tag: 'Competency', duration: 'Legal', price: 500, name: 'Knowledge of Law (Legal)', desc: 'Firearms legislation and legal compliance module.' },
+            { id: 'fa-comp', category: 'Firearm: Basic (Private)', tag: 'Competency', duration: 'If Legal Done', price: 1350, name: 'Competency (If you have Legal)', desc: 'Competency training for applicants who already hold Legal.' },
+            { id: 'fa-1p', category: 'Firearm: Basic (Private)', tag: 'Competency', duration: 'Private + Legal', price: 1800, name: 'One Firearm (Private + Legal)', desc: 'Legal plus competency for one firearm (private use).' },
+            { id: 'fa-ro', category: 'Firearm: Basic (Private)', tag: 'Competency', duration: 'Range', price: 2700, name: 'Range Officer', desc: 'Shooting range safety and range officer training.' },
+            { id: 'fa-reg21', category: 'Firearm: Basic (Private)', tag: 'Competency', duration: 'Permit', price: 1200, name: 'Regulation 21', desc: 'Temporary authorization / Regulation 21 training.' },
+            { id: 'fa-c2p', category: 'Firearm: Basic (Private)', tag: 'Combo', duration: 'Private + Legal', price: 2800, name: 'Combo: Two (2) Firearms (Private + Legal)', desc: 'Combined package for two firearms (Private + Legal).' },
+            { id: 'fa-c3p', category: 'Firearm: Basic (Private)', tag: 'Combo', duration: 'Private + Legal', price: 3600, name: 'Combo: Three (3) Firearms (Private + Legal)', desc: 'Combined package for three firearms (Private + Legal).' },
+            { id: 'fa-c4p', category: 'Firearm: Basic (Private)', tag: 'Combo', duration: 'Private + Legal', price: 4500, name: 'Combo: Four (4) Firearms (Private + Legal)', desc: 'Combined package for four firearms (Private + Legal).' },
+
+            // Firearm Business Purpose / Security
+            { id: 'fa-b1u', category: 'Firearm: Business / Security', tag: 'Business', duration: 'Unit Std Only', price: 1500, name: 'One (1) Firearm (Business Purpose Unit Standard Only)', desc: 'Business purpose unit standard training for one firearm.' },
+            { id: 'fa-b1all', category: 'Firearm: Business / Security', tag: 'Business', duration: 'Bus + Priv + Legal', price: 2900, name: 'One (1) Firearm (Business + Private + Legal)', desc: 'Full business, private, and legal package for one firearm.' },
+            { id: 'fa-b2u', category: 'Firearm: Business / Security', tag: 'Business', duration: 'Unit Std Only', price: 2900, name: 'Two (2) Firearms (Business Purpose Unit Standards Only)', desc: 'Business purpose unit standards for two firearms.' },
+            { id: 'fa-b3u', category: 'Firearm: Business / Security', tag: 'Business', duration: 'Unit Std Only', price: 3800, name: 'Three (3) Firearms (Business Purpose Unit Standards Only)', desc: 'Business purpose unit standards for three firearms.' },
+            { id: 'fa-cb2', category: 'Firearm: Business / Security', tag: 'Combo', duration: 'Bus + Priv + Legal', price: 4600, name: 'Combo: Two (2) Firearms (Business + Private + Legal)', desc: 'Full combo for two firearms across business, private, and legal.' },
+            { id: 'fa-cb3', category: 'Firearm: Business / Security', tag: 'Combo', duration: 'Bus + Priv + Legal', price: 6500, name: 'Combo: Three (3) Firearms (Business + Private + Legal)', desc: 'Full combo for three firearms across business, private, and legal.' },
+            { id: 'fa-cb4', category: 'Firearm: Business / Security', tag: 'Combo', duration: 'Bus + Priv + Legal', price: 8000, name: 'Combo: Four (4) Firearms (Business + Private + Legal)', desc: 'Full combo for four firearms across business, private, and legal.' },
+
+            // HQ Guns, Ammo & Range
+            { id: 'hq-guns-ammo', category: 'Guns, Ammo & Range (HQ Only)', tag: 'HQ Only', duration: 'HQ Booking', price: 0, quoteOnly: true, name: 'Guns & Ammunition Inquiry / Booking', desc: 'Handguns, rifles, shotguns, and holistic bullets/ammunition available at HQ only (guns@masutha.co.za / 083 746 5299).' },
+            { id: 'hq-range', category: 'Guns, Ammo & Range (HQ Only)', tag: 'HQ Only', duration: 'Range Session', price: 0, quoteOnly: true, name: 'Shooting Range Session Booking', desc: 'Book shooting range access and evaluation at our Roodepoort headquarters.' }
+        ];
+
+        const CATEGORIES = ['All', ...new Set(ITEMS.map(item => item.category))];
+        let activeCategory = 'All';
+        let searchQuery = '';
+        const cart = [];
+
+        const tabsEl = document.getElementById('categoryTabs');
+        const containerEl = document.getElementById('catalogContainer');
+        const searchEl = document.getElementById('searchInput');
+        const resultCountEl = document.getElementById('resultCount');
+        const noticeEl = document.getElementById('complianceNotice');
+
+        const formatZAR = (amount) => `R ${amount.toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+        function renderTabs() {
+            tabsEl.innerHTML = CATEGORIES.map(cat => `
+                <button type="button" class="tab-btn ${cat === activeCategory ? 'active' : ''}" data-cat="${cat}">
+                    ${cat}
+                </button>
+            `).join('');
+
+            tabsEl.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeCategory = btn.dataset.cat;
+                    renderTabs();
+                    renderCatalog();
+                });
+            });
+        }
+
+        function renderCatalog() {
+            const q = searchQuery.trim().toLowerCase();
+            const filtered = ITEMS.filter(item => {
+                const matchCat = activeCategory === 'All' || item.category === activeCategory;
+                const matchSearch = !q ||
+                    item.name.toLowerCase().includes(q) ||
+                    item.desc.toLowerCase().includes(q) ||
+                    item.category.toLowerCase().includes(q);
+                return matchCat && matchSearch;
+            });
+
+            resultCountEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'item' : 'items'}`;
+            noticeEl.classList.toggle(
+                'visible',
+                activeCategory.includes('Firearm') || activeCategory.includes('Guns') || q.includes('gun') || q.includes('firearm') || q.includes('range')
+            );
+
+            if (filtered.length === 0) {
+                containerEl.innerHTML = `<div class="card"><p style="margin:0;">No courses or items match your search.</p></div>`;
+                return;
+            }
+
+            const grouped = filtered.reduce((acc, item) => {
+                acc[item.category] = acc[item.category] || [];
+                acc[item.category].push(item);
+                return acc;
+            }, {});
+
+            containerEl.innerHTML = Object.entries(grouped).map(([catName, items]) => `
+                <section class="category-block">
+                    <div class="category-header">
+                        <h2>${catName}</h2>
+                        <span class="mono">${items.length} options</span>
+                    </div>
+                    <div class="grid">
+                        ${items.map(item => `
+                            <article class="card">
+                                <div>
+                                    <div class="card-meta">
+                                        <span class="badge ${item.quoteOnly ? 'badge-red' : ''}">${item.tag}</span>
+                                        <span class="duration mono">${item.duration}</span>
+                                    </div>
+                                    <h3>${item.name}</h3>
+                                    <p>${item.desc}</p>
+                                </div>
+                                <div class="card-footer">
+                                    <div>
+                                        ${item.quoteOnly
+                                            ? `<span class="price mono" style="font-size:0.95rem; color:var(--crimson);">HQ / QUOTE</span><span class="price-note">083 746 5299</span>`
+                                            : `<span class="price mono">${formatZAR(item.price)}</span>`
+                                        }
+                                    </div>
+                                    <button type="button" class="btn ${item.quoteOnly ? 'btn-dark' : 'btn-primary'}" onclick="addToCart('${item.id}')">
+                                        ${item.quoteOnly ? 'Add Inquiry' : 'Enroll / Add'}
+                                    </button>
+                                </div>
+                            </article>
+                        `).join('')}
+                    </div>
+                </section>
+            `).join('');
+        }
+
+        window.addToCart = function(id) {
+            const item = ITEMS.find(i => i.id === id);
+            if (!item) return;
+            const existing = cart.find(c => c.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...item, qty: 1 });
+            }
+            updateCartUI();
+            openDrawer();
+        };
+
+        window.changeQty = function(id, delta) {
+            const idx = cart.findIndex(c => c.id === id);
+            if (idx === -1) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            updateCartUI();
+        };
+
+        function updateCartUI() {
+            const totalCount = cart.reduce((sum, i) => sum + i.qty, 0);
+            const totalAmount = cart.reduce((sum, i) => sum + (i.quoteOnly ? 0 : i.price * i.qty), 0);
+
+            document.getElementById('cartCount').textContent = totalCount;
+            document.getElementById('cartTotal').textContent = formatZAR(totalAmount);
+
+            const cartItemsEl = document.getElementById('cartItems');
+            if (cart.length === 0) {
+                cartItemsEl.innerHTML = `<p style="color:var(--muted); font-size:0.9rem;">Your cart is empty. Select a course, combo, or HQ inquiry to begin.</p>`;
+                return;
+            }
+
+            cartItemsEl.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div>
+                        <div class="cart-item-title">${item.name}</div>
+                        <div class="cart-item-sub mono">
+                            ${item.quoteOnly ? 'HQ Booking / Quote' : `${formatZAR(item.price)} each`}
+                        </div>
+                    </div>
+                    <div class="qty-controls">
+                        <button type="button" class="qty-btn" onclick="changeQty('${item.id}', -1)">-</button>
+                        <span class="mono" style="min-width:20px; text-align:center;">${item.qty}</span>
+                        <button type="button" class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        const drawer = document.getElementById('cartDrawer');
+        const openDrawer = () => drawer.classList.add('open');
+        const closeDrawer = () => drawer.classList.remove('open');
+
+        document.getElementById('openCartBtn').addEventListener('click', openDrawer);
+        document.getElementById('closeCartBtn').addEventListener('click', closeDrawer);
+        drawer.addEventListener('click', (e) => { if (e.target === drawer) closeDrawer(); });
+
+        const modal = document.getElementById('summaryModal');
+        document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.remove('open'));
+        modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+
+        document.getElementById('generateSummaryBtn').addEventListener('click', () => {
+            if (cart.length === 0) {
+                alert('Please add at least one course or booking item first.');
+                return;
+            }
+            const name = document.getElementById('studentName').value.trim();
+            const idNum = document.getElementById('idNumber').value.trim();
+            const phone = document.getElementById('phoneInput').value.trim();
+            const email = document.getElementById('emailInput').value.trim();
+            const payment = document.getElementById('paymentMethod').value;
+            const notes = document.getElementById('notesInput').value.trim();
+
+            if (!name || !idNum || !phone) {
+                alert('Please fill in Full Name, ID/Passport Number, and Phone Number.');
+                return;
+            }
+
+            const lines = cart.map(i => `- ${i.name} (x${i.qty}): ${i.quoteOnly ? 'HQ/Quote' : formatZAR(i.price * i.qty)}`);
+            const total = cart.reduce((sum, i) => sum + (i.quoteOnly ? 0 : i.price * i.qty), 0);
+
+            const summaryText = [
+                'MTSS — ENROLLMENT & BOOKING REQUEST',
+                'HQ: Shop No. 05 City Centre Bldg, 08 Luttig St, Roodepoort',
+                '----------------------------------------',
+                `Name: ${name}`,
+                `ID/Passport: ${idNum}`,
+                `Phone: ${phone}`,
+                email ? `Email: ${email}` : null,
+                `Payment Pref: ${payment}`,
+                '----------------------------------------',
+                'Selected Items:',
+                ...lines,
+                '----------------------------------------',
+                `Course/Package Subtotal: ${formatZAR(total)}`,
+                notes ? `Notes: ${notes}` : null
+            ].filter(Boolean).join('\n');
+
+            document.getElementById('summaryContent').textContent = summaryText;
+
+            const hasHqItems = cart.some(i => i.quoteOnly);
+            const targetPhone = hasHqItems ? '27837465299' : '27110507244';
+            const targetEmail = hasHqItems ? 'guns@masutha.co.za' : 'info@masutha.co.za';
+
+            document.getElementById('whatsappOrderLink').href = `https://wa.me/${targetPhone}?text=${encodeURIComponent(summaryText)}`;
+            document.getElementById('emailOrderLink').href = `mailto:${targetEmail}?subject=${encodeURIComponent(`MTSS Enrollment Request - ${name}`)}&body=${encodeURIComponent(summaryText)}`;
+
+            closeDrawer();
+            modal.classList.add('open');
+        });
+
+        searchEl.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderCatalog();
+        });
+
+        renderTabs();
+        renderCatalog();
+        updateCartUI();
+    </script>
+</body>
+</html>
 
